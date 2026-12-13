@@ -113,9 +113,28 @@ const profile = () => $('[name=profile]').value;
 function refresh() {
   const inv = readInvoice();
   const t = computeTotals(inv);
-  $('#totals').textContent = T('totals', { net: t.lineTotal.toFixed(2), vat: t.taxTotal.toFixed(2), gross: t.grandTotal.toFixed(2), cur: inv.currency });
+  const f = (n) => n.toFixed(2).replace('.', lang === 'en' ? '.' : ',');
+  $('#totals').innerHTML = `<div><dt>${T('net')}</dt><dd>${f(t.lineTotal)}</dd></div><div><dt>${T('vatL')}</dt><dd>${f(t.taxTotal)}</dd></div><div class="gross"><dt>${T('gross')}</dt><dd>${f(t.grandTotal)} <span>${escapeHtml(inv.currency)}</span></dd></div>`;
   const res = validateInvoice(inv, profile(), lang);
+  const st = $('#status');
+  st.className = `status ${res.errors.length ? (showAll ? 'bad' : 'idle') : 'good'}`;
+  st.textContent = res.errors.length ? T('statusBad', { n: res.errors.length }) : T('statusOk');
   markFields(res);
+  const bad = new Set([...res.errors, ...res.warnings].map((i) => i.field));
+  $$('#gen-form label').forEach((l) => {
+    const el = l.querySelector('input,select,textarea');
+    l.classList.toggle('valid', !!el && el.type !== 'checkbox' && !!el.value.trim() && !bad.has(el.name || (el.dataset.f && `line.${el.closest('.line')?.dataset.n}.${el.dataset.f}`)));
+  });
+  $$('#steps li').forEach((li) => {
+    const fs = $(`#s${li.dataset.step}`);
+    const e = res.errors.some((i) => { const el = fieldEl(i.field); return el && fs.contains(el); });
+    li.className = e && showAll ? 'todo' : fs.querySelector('label.valid') ? 'done' : '';
+  });
+  const pill = $('#pill'), n = res.total, okN = Math.max(0, n - res.errors.length);
+  pill.className = `pill ${res.errors.length ? (showAll ? 'bad' : 'idle') : 'good'}`;
+  pill.textContent = T(res.errors.length ? 'pillBad' : 'pillOk', { n, ok: okN });
+  const xml = $('#xml');
+  try { xml.textContent = res.errors.length ? '' : toUBL(inv); } catch { xml.textContent = ''; }
   if (showAll) renderIssues($('#gen-issues'), res); else $('#gen-issues').innerHTML = '';
   return res;
 }

@@ -29,3 +29,20 @@ Invoice form like Lexoffice/sevDesk: sections Rechnung / Verkäufer / Käufer / 
 2. Understandable errors that say how to fix the field.
 3. Clear next step after download (validate, send via mail/portal).
 4. Not being asked for an account or card. Support/waitlist asks stay soft and come only after a successful download.
+
+## Design direction
+
+**Problem with v1:** system font, grey bordered fieldsets and default blue links read as a developer demo. Our users (German/Dutch freelancers, small businesses and their bookkeepers) judge a tool the way they judge their accounting software: calm, official, precise.
+
+**References they already trust:** lexoffice, sevDesk, Moneybird, ELSTER, DATEV. Common traits: off-white surfaces, restrained colour, form-first layout, a summary of totals always visible, a clear "ready/not ready" state.
+
+**Identity: "Belegmappe" (document folder).**
+- Palette: paper off-white (`#f7f5ef`) with faint ledger rules, ink navy text, one teal-green (`#0b6b58`) reserved for "valid". Red and amber appear only for validation. Dark mode keeps the same roles.
+- Type: IBM Plex Sans (self-hosted WOFF2, OFL, no third-party requests) for UI; serif headings for the "official document" feel; monospace for IDs, IBAN, VAT numbers, amounts and XML; tabular numerals for money.
+- Layout: form left, sticky "live check" right (totals, "Gültig ✓ n/n Regeln" pill, download buttons, XML preview). Five-step indicator links to the sections. Seller and buyer sit side by side. Single column under 960px; line items become stacked cards on phones.
+- Trust chips (no upload, MIT, KoSIT-checked, XRechnung / ZUGFeRD / UBL / CII) sit directly under the hero, because trust questions come first for this audience.
+- Eye flow: headline (what and for whom) -> chips -> tabs -> form; the right panel answers "am I done?" at a glance. "Fill with example" is a small text link, not a button.
+- Feedback: errors stay quiet until a field is touched or download is attempted; then red states and plain-language messages. Valid fields get a green tick.
+- Tone: DE formal (Sie), NL informal (je), EN plain. No marketing fluff.
+
+**Differs from sibling products:** light, warm, serif and document-like, versus the dark/terminal and dashboard styles of the other products.

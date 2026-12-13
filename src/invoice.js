@@ -78,61 +78,62 @@ const fmt = (n) => Number(n).toFixed(2);
 export function validateInvoice(inv, profile = 'en16931', lang = 'en') {
   const errors = [];
   const warnings = [];
+  let total = 0;
   const err = (rule, key, p) => errors.push({ rule, message: msg(lang, key, p), field: fieldFor(key, p) });
   const warn = (rule, key, p) => warnings.push({ rule, message: msg(lang, key, p), field: fieldFor(key, p) });
   const blank = (v) => v === undefined || v === null || String(v).trim() === '';
 
-  if (blank(inv.number)) err('BR-02', 'number');
-  if (!isDate(inv.issueDate)) err('BR-03', 'issueDate');
-  if (inv.dueDate && !isDate(inv.dueDate)) err('BR-CO-25', 'dueDate');
-  if (inv.dueDate && isDate(inv.issueDate) && isDate(inv.dueDate) && inv.dueDate < inv.issueDate) warn('BR-CO-25', 'dueBefore');
-  if (!CURRENCY.test(inv.currency || '')) err('BR-05', 'currency');
+  total++; if (blank(inv.number)) err('BR-02', 'number');
+  total++; if (!isDate(inv.issueDate)) err('BR-03', 'issueDate');
+  total++; if (inv.dueDate && !isDate(inv.dueDate)) err('BR-CO-25', 'dueDate');
+  total++; if (inv.dueDate && isDate(inv.issueDate) && isDate(inv.dueDate) && inv.dueDate < inv.issueDate) warn('BR-CO-25', 'dueBefore');
+  total++; if (!CURRENCY.test(inv.currency || '')) err('BR-05', 'currency');
 
   for (const [key, n] of [['seller', '06'], ['buyer', '07']]) {
     const p = inv[key] || {};
     const who = msg(lang, key);
-    if (blank(p.name)) err(`BR-${n}`, 'partyName', { who, side: key });
-    if (!COUNTRY.test(p.country || '')) err(key === 'seller' ? 'BR-09' : 'BR-11', 'partyCountry', { who, side: key });
+    total++; if (blank(p.name)) err(`BR-${n}`, 'partyName', { who, side: key });
+    total++; if (!COUNTRY.test(p.country || '')) err(key === 'seller' ? 'BR-09' : 'BR-11', 'partyCountry', { who, side: key });
     if (profile === 'xrechnung') {
-      if (blank(p.city)) err(key === 'seller' ? 'BR-DE-3' : 'BR-DE-8', 'partyCity', { who, side: key });
-      if (blank(p.postcode)) err(key === 'seller' ? 'BR-DE-4' : 'BR-DE-9', 'partyPostcode', { who, side: key });
+      total++; if (blank(p.city)) err(key === 'seller' ? 'BR-DE-3' : 'BR-DE-8', 'partyCity', { who, side: key });
+      total++; if (blank(p.postcode)) err(key === 'seller' ? 'BR-DE-4' : 'BR-DE-9', 'partyPostcode', { who, side: key });
     }
   }
   const s = inv.seller || {};
-  if (blank(s.vatId) && blank(s.taxId)) err('BR-CO-26', 'sellerTax');
-  if (s.vatId && !vatIdPlausible(s.vatId)) warn('VAT-FMT', 'vatFmt');
+  total++; if (blank(s.vatId) && blank(s.taxId)) err('BR-CO-26', 'sellerTax');
+  total++; if (s.vatId && !vatIdPlausible(s.vatId)) warn('VAT-FMT', 'vatFmt');
 
   if (profile === 'xrechnung') {
-    if (blank(inv.deliveryDate)) warn('BR-DE-TMP-32', 'delivery');
-    if (blank(inv.buyerReference)) err('BR-DE-15', 'buyerRef');
-    if (blank(s.contactName)) err('BR-DE-5', 'contactName');
-    if (blank(s.phone)) err('BR-DE-6', 'contactPhone');
-    if (blank(s.email)) err('BR-DE-7', 'contactEmail');
+    total++; if (blank(inv.deliveryDate)) warn('BR-DE-TMP-32', 'delivery');
+    total++; if (blank(inv.buyerReference)) err('BR-DE-15', 'buyerRef');
+    total++; if (blank(s.contactName)) err('BR-DE-5', 'contactName');
+    total++; if (blank(s.phone)) err('BR-DE-6', 'contactPhone');
+    total++; if (blank(s.email)) err('BR-DE-7', 'contactEmail');
   }
 
-  if (!inv.lines || inv.lines.length === 0) err('BR-16', 'noLines');
+  total++; if (!inv.lines || inv.lines.length === 0) err('BR-16', 'noLines');
   (inv.lines || []).forEach((l, i) => {
     const n = i + 1;
     const cat = l.vatCategory || 'S';
-    if (blank(l.description)) err('BR-25', 'lineDesc', { n });
-    if (blank(l.quantity) || isNaN(+l.quantity)) err('BR-22', 'lineQty', { n });
-    if (blank(l.unitPrice) || isNaN(+l.unitPrice)) err('BR-26', 'linePrice', { n });
-    if (!['S', 'Z', 'E', 'AE', 'K', 'G', 'O'].includes(cat)) err('BR-CL-18', 'lineCat', { n, cat });
-    if (cat === 'S' && (isNaN(+l.vatRate) || blank(l.vatRate))) err('BR-S-05', 'lineRate', { n });
+    total++; if (blank(l.description)) err('BR-25', 'lineDesc', { n });
+    total++; if (blank(l.quantity) || isNaN(+l.quantity)) err('BR-22', 'lineQty', { n });
+    total++; if (blank(l.unitPrice) || isNaN(+l.unitPrice)) err('BR-26', 'linePrice', { n });
+    total++; if (!['S', 'Z', 'E', 'AE', 'K', 'G', 'O'].includes(cat)) err('BR-CL-18', 'lineCat', { n, cat });
+    total++; if (cat === 'S' && (isNaN(+l.vatRate) || blank(l.vatRate))) err('BR-S-05', 'lineRate', { n });
     else if (cat === 'S' && +l.vatRate === 0) err('BR-S-05', 'lineRateZero', { n });
-    if (['E', 'AE', 'K', 'G', 'O'].includes(cat) && blank(inv.vatExemptionReason) && blank(l.exemptionReason)) warn('BR-E-10', 'lineReason', { n, cat });
+    total++; if (['E', 'AE', 'K', 'G', 'O'].includes(cat) && blank(inv.vatExemptionReason) && blank(l.exemptionReason)) warn('BR-E-10', 'lineReason', { n, cat });
   });
 
-  if (!blank(inv.payment?.iban) && !ibanValid(inv.payment.iban)) err('IBAN', 'iban');
-  if (blank(inv.payment?.iban) && blank(inv.dueDate) && blank(inv.paymentTerms)) warn('BR-CO-25', 'payHint');
+  total++; if (!blank(inv.payment?.iban) && !ibanValid(inv.payment.iban)) err('IBAN', 'iban');
+  total++; if (blank(inv.payment?.iban) && blank(inv.dueDate) && blank(inv.paymentTerms)) warn('BR-CO-25', 'payHint');
 
   // Consistency of any totals that were supplied (e.g. parsed from an uploaded file)
   if (inv.declaredTotals && inv.lines?.length) {
     const t = computeTotals(structuredClone(inv));
     const d = inv.declaredTotals;
-    if (d.lineTotal !== undefined && Math.abs(d.lineTotal - t.lineTotal) > 0.005) err('BR-CO-10', 'sumLines', { calc: fmt(t.lineTotal), decl: fmt(d.lineTotal) });
-    if (d.taxTotal !== undefined && Math.abs(d.taxTotal - t.taxTotal) > 0.011) err('BR-CO-14', 'sumTax', { calc: fmt(t.taxTotal), decl: fmt(d.taxTotal) });
-    if (d.grandTotal !== undefined && Math.abs(d.grandTotal - t.grandTotal) > 0.011) err('BR-CO-15', 'sumGross', { calc: fmt(t.grandTotal), decl: fmt(d.grandTotal) });
+    total++; if (d.lineTotal !== undefined && Math.abs(d.lineTotal - t.lineTotal) > 0.005) err('BR-CO-10', 'sumLines', { calc: fmt(t.lineTotal), decl: fmt(d.lineTotal) });
+    total++; if (d.taxTotal !== undefined && Math.abs(d.taxTotal - t.taxTotal) > 0.011) err('BR-CO-14', 'sumTax', { calc: fmt(t.taxTotal), decl: fmt(d.taxTotal) });
+    total++; if (d.grandTotal !== undefined && Math.abs(d.grandTotal - t.grandTotal) > 0.011) err('BR-CO-15', 'sumGross', { calc: fmt(t.grandTotal), decl: fmt(d.grandTotal) });
   }
-  return { errors, warnings };
+  return { errors, warnings, total };
 }

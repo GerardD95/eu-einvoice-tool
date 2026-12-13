@@ -1,6 +1,8 @@
 // Localized home page (tool UI). Static text only; dynamic strings live in src/i18n.js.
 const T = {
   en: {
+    steps: ['Invoice', 'Seller', 'Buyer', 'Payment', 'Items'], preview: 'XML preview (UBL)', previewEmpty: 'Fill in the form to see the XML.',
+    chips: ['No upload', 'Open source (MIT)', 'Checked with KoSIT 1.6.3', 'XRechnung', 'ZUGFeRD', 'UBL', 'CII'], live: 'Live check', net: 'Net', vatL: 'VAT', gross: 'Total',
     title: 'Create XRechnung & Factur-X e-invoices free, in your browser',
     description: 'Create and check EN 16931 e-invoices (XRechnung UBL, Factur-X/ZUGFeRD CII XML) for free. No signup, no upload: your data stays in your browser.',
     h1: 'Create and validate e-invoices for free',
@@ -30,6 +32,8 @@ const T = {
     errTitle: 'Please fix the highlighted fields',
   },
   de: {
+    steps: ['Rechnung', 'Verkäufer', 'Käufer', 'Zahlung', 'Positionen'], preview: 'XML-Vorschau (UBL)', previewEmpty: 'Füllen Sie das Formular aus, um die XML zu sehen.',
+    chips: ['Kein Upload', 'Open Source (MIT)', 'Geprüft mit KoSIT 1.6.3', 'XRechnung', 'ZUGFeRD', 'UBL', 'CII'], live: 'Live-Prüfung', net: 'Netto', vatL: 'USt', gross: 'Brutto',
     title: 'XRechnung & ZUGFeRD kostenlos erstellen und prüfen',
     description: 'XRechnung (UBL) und ZUGFeRD/Factur-X (CII) kostenlos erstellen und prüfen. Direkt im Browser, ohne Anmeldung, ohne Upload. Prüfung gegen XRechnung 3.0.2.',
     h1: 'XRechnung &amp; ZUGFeRD kostenlos erstellen und prüfen',
@@ -59,6 +63,8 @@ const T = {
     errTitle: 'Bitte korrigieren Sie die markierten Felder',
   },
   nl: {
+    steps: ['Factuur', 'Verkoper', 'Koper', 'Betaling', 'Regels'], preview: 'XML-voorbeeld (UBL)', previewEmpty: 'Vul het formulier in om de XML te zien.',
+    chips: ['Geen upload', 'Open source (MIT)', 'Getest met KoSIT 1.6.3', 'XRechnung', 'ZUGFeRD', 'UBL', 'CII'], live: 'Live controle', net: 'Netto', vatL: 'Btw', gross: 'Totaal',
     title: 'Gratis e-factuur maken: XRechnung & Factur-X in je browser',
     description: 'Maak gratis een XRechnung of e-factuur (EN 16931, UBL/CII) en controleer die. Direct in je browser, zonder account, zonder upload.',
     h1: 'Duitse klant die een XRechnung vraagt? Maak hem gratis in je browser',
@@ -105,40 +111,53 @@ ${p === 'seller' ? L('seller.taxId', t.taxId) + L('seller.contactName', t.contac
   return `<main id="main" data-lang="${lang}" data-support="${support}">
 <h1>${t.h1}</h1>
 <p class="lead">${t.lead}</p>
+<ul class="chips">${t.chips.map((c) => `<li>${c}</li>`).join('')}</ul>
 <p class="banner">${t.banner.replace('{r}', r)}</p>
 <div class="tabs" role="tablist">
   <button class="tab" role="tab" id="t-gen" aria-controls="p-gen" data-panel="p-gen" aria-selected="true">${t.tabGen}</button>
   <button class="tab" role="tab" id="t-val" aria-controls="p-val" data-panel="p-val" aria-selected="false" tabindex="-1">${t.tabVal}</button>
 </div>
 <section id="p-gen" class="panel" role="tabpanel" aria-labelledby="t-gen">
+<div class="work">
 <form id="gen-form" autocomplete="off" novalidate>
-<div class="actions"><button type="button" class="ghost" id="example">${t.example}</button></div>
-<fieldset><legend>${t.invoice}</legend><div class="grid">
+<ol class="steps" id="steps">${t.steps.map((x, i) => `<li data-step="${i}"><a href="#s${i}"><span class="n">${i + 1}</span>${x}</a></li>`).join('')}</ol>
+<p class="try"><button type="button" class="link" id="example">${t.example}</button></p>
+<fieldset id="s0"><legend>${t.invoice}</legend><div class="grid">
 ${L('number', t.number)}${L('issueDate', t.issueDate, 'type="date"')}${L('dueDate', t.dueDate, 'type="date"')}${L('deliveryDate', t.deliveryDate, 'type="date"')}
 ${L('currency', t.currency, 'value="EUR" maxlength="3"')}${L('buyerReference', t.buyerReference)}${L('paymentTerms', t.paymentTerms)}${L('note', t.note)}
 </div>
 <label class="wide">${t.exemption}<input name="vatExemptionReason"><small>${t.exemptionHint}</small></label></fieldset>
-<fieldset><legend>${t.seller}</legend>${party('seller', false)}
+<div class="cols">
+<fieldset id="s1"><legend>${t.seller}</legend>${party('seller', false)}
 <label class="check"><input type="checkbox" id="remember"> ${t.save}</label><small>${t.saveHint}</small> <button type="button" class="link" id="forget">${t.clear}</button></fieldset>
-<fieldset><legend>${t.buyer}</legend>${party('buyer', true)}</fieldset>
-<fieldset><legend>${t.payment}</legend><div class="grid">${L('iban', t.iban, 'autocomplete="off" placeholder="DE89 3704 0044 0532 0130 00"')}${L('bic', t.bic)}</div></fieldset>
-<fieldset><legend>${t.lines}</legend>
+<fieldset id="s2"><legend>${t.buyer}</legend>${party('buyer', true)}</fieldset>
+</div>
+<fieldset id="s3"><legend>${t.payment}</legend><div class="grid">${L('iban', t.iban, 'autocomplete="off" placeholder="DE89 3704 0044 0532 0130 00"')}${L('bic', t.bic)}</div></fieldset>
+<fieldset id="s4"><legend>${t.lines}</legend>
 <div id="lines" class="lines"></div>
-<div class="actions"><button type="button" class="ghost" id="add-line">${t.add}</button><strong id="totals" aria-live="polite"></strong></div>
+<div class="actions"><button type="button" class="ghost" id="add-line">${t.add}</button></div>
 </fieldset>
-<label style="max-width:320px">${t.profile}<select name="profile"><option value="xrechnung">${t.pXr}</option><option value="en16931">${t.pEn}</option></select></label>
+<label class="prof">${t.profile}<select name="profile"><option value="xrechnung">${t.pXr}</option><option value="en16931">${t.pEn}</option></select></label>
 <div id="gen-issues" aria-live="polite"></div>
-<div class="actions">
+</form>
+<aside class="side" aria-label="${t.live}">
+<h2>${t.live}</h2>
+<dl id="totals" aria-live="polite"></dl>
+<p id="pill" class="pill" role="status"></p>
+<p id="status" class="status" role="status"></p>
+<div class="side-actions">
 <button type="button" id="gen-ubl">${t.dlUbl}</button>
-<button type="button" id="gen-cii">${t.dlCii}</button>
+<button type="button" id="gen-cii" class="secondary">${t.dlCii}</button>
 </div>
 <p class="note">${t.ciiNote} ${wl(t.wait)}</p>
-<div id="success" class="success" hidden tabindex="-1"><h2>${t.successH}</h2><p>${t.successBody}</p><p>${t.support.replace('{support}', support)}</p><p>${wl(t.wait)}</p></div>
-</form>
+<details class="xml"><summary>${t.preview}</summary><pre id="xml" tabindex="0" data-empty="${t.previewEmpty}"></pre></details>
+<div id="success" class="success" hidden tabindex="-1"><h3>${t.successH}</h3><p>${t.successBody}</p><p>${t.support.replace('{support}', support)}</p><p>${wl(t.wait)}</p></div>
+</aside>
+</div>
 <datalist id="countries">${['DE', 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'CH', 'GB'].map((c) => `<option value="${c}">`).join('')}</datalist>
 </section>
 <section id="p-val" class="panel" role="tabpanel" aria-labelledby="t-val" hidden>
-<label style="max-width:320px">${t.profile}<select name="valprofile"><option value="xrechnung">${t.pXr}</option><option value="en16931">${t.pEn}</option></select></label>
+<label class="prof">${t.profile}<select name="valprofile"><option value="xrechnung">${t.pXr}</option><option value="en16931">${t.pEn}</option></select></label>
 <div id="drop"><p>${t.valDrop}</p><input id="file" type="file" accept=".xml,application/xml,text/xml" aria-label="${t.valChoose}"></div>
 <p id="val-summary"></p>
 <div id="val-issues" aria-live="polite"></div>
