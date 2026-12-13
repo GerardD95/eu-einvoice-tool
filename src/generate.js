@@ -62,6 +62,7 @@ ${opt(inv.note, (v) => `<cbc:Note>${v}</cbc:Note>`)}
 ${opt(inv.buyerReference, (v) => `<cbc:BuyerReference>${v}</cbc:BuyerReference>`)}
 ${party(inv.seller, 'cac:AccountingSupplierParty')}
 ${party(inv.buyer, 'cac:AccountingCustomerParty')}
+${opt(inv.deliveryDate, (v) => `<cac:Delivery><cbc:ActualDeliveryDate>${v}</cbc:ActualDeliveryDate></cac:Delivery>`)}
 ${pay}
 ${opt(inv.paymentTerms, (v) => `<cac:PaymentTerms><cbc:Note>${v}</cbc:Note></cac:PaymentTerms>`)}
 <cac:TaxTotal><cbc:TaxAmount currencyID="${cur}">${f2(t.taxTotal)}</cbc:TaxAmount>${subtotals}</cac:TaxTotal>
@@ -122,7 +123,7 @@ export function toCII(inv) {
 <rsm:SupplyChainTradeTransaction>
 ${lines}
 <ram:ApplicableHeaderTradeAgreement>${opt(inv.buyerReference, (v) => `<ram:BuyerReference>${v}</ram:BuyerReference>`)}${party(inv.seller, 'SellerTradeParty')}${party(inv.buyer, 'BuyerTradeParty')}</ram:ApplicableHeaderTradeAgreement>
-<ram:ApplicableHeaderTradeDelivery/>
+${inv.deliveryDate ? `<ram:ApplicableHeaderTradeDelivery><ram:ActualDeliverySupplyChainEvent><ram:OccurrenceDateTime><udt:DateTimeString format="102">${nodate(inv.deliveryDate)}</udt:DateTimeString></ram:OccurrenceDateTime></ram:ActualDeliverySupplyChainEvent></ram:ApplicableHeaderTradeDelivery>` : '<ram:ApplicableHeaderTradeDelivery/>'}
 <ram:ApplicableHeaderTradeSettlement><ram:InvoiceCurrencyCode>${cur}</ram:InvoiceCurrencyCode>${pay}${taxes}${terms}<ram:SpecifiedTradeSettlementHeaderMonetarySummation><ram:LineTotalAmount>${f2(t.lineTotal)}</ram:LineTotalAmount><ram:TaxBasisTotalAmount>${f2(t.lineTotal)}</ram:TaxBasisTotalAmount><ram:TaxTotalAmount currencyID="${cur}">${f2(t.taxTotal)}</ram:TaxTotalAmount><ram:GrandTotalAmount>${f2(t.grandTotal)}</ram:GrandTotalAmount><ram:DuePayableAmount>${f2(t.grandTotal)}</ram:DuePayableAmount></ram:SpecifiedTradeSettlementHeaderMonetarySummation></ram:ApplicableHeaderTradeSettlement>
 </rsm:SupplyChainTradeTransaction>
 </rsm:CrossIndustryInvoice>

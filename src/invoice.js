@@ -77,6 +77,7 @@ export function validateInvoice(inv, profile = 'en16931') {
   if (s.vatId && !/^[A-Z]{2}[A-Z0-9]{2,12}$/.test(String(s.vatId).replace(/\s/g, ''))) warn('VAT-FMT', 'Seller VAT ID format looks unusual (expected e.g. DE123456789).');
 
   if (profile === 'xrechnung') {
+    if (blank(inv.deliveryDate)) warn('BR-DE-TMP-32', 'XRechnung recommends a delivery/service date (BT-72) or invoicing period.');
     if (blank(inv.buyerReference)) err('BR-DE-15', 'Buyer reference (Leitweg-ID) is required for XRechnung.');
     if (blank(s.contactName)) err('BR-DE-5', 'Seller contact name is required (XRechnung).');
     if (blank(s.phone)) err('BR-DE-6', 'Seller contact phone is required (XRechnung).');

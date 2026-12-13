@@ -1,9 +1,9 @@
 // Static build: copies public/ and src/ to dist/, renders content pages, sitemap and robots.
-// Env: SITE_URL (default https://eu-einvoice-tool.pages.dev), ANALYTICS_SNIPPET (optional raw HTML, e.g. Cloudflare Web Analytics beacon).
+// Env: SITE_URL (default https://gerardd95.github.io/eu-einvoice-tool), ANALYTICS_SNIPPET (optional raw HTML, e.g. Cloudflare Web Analytics beacon).
 import { cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { pages, SITE_NAME } from './pages.js';
 
-const SITE = (process.env.SITE_URL || 'https://eu-einvoice-tool.pages.dev').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://gerardd95.github.io/eu-einvoice-tool').replace(/\/$/, '');
 const analytics = process.env.ANALYTICS_SNIPPET || '';
 
 const layout = ({ title, description, slug, lang = 'en', body, jsonld }) => `<!doctype html>
@@ -12,13 +12,13 @@ const layout = ({ title, description, slug, lang = 'en', body, jsonld }) => `<!d
 <title>${title}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${SITE}${slug ? `/${slug}.html` : '/'}">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="style.css">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="website">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head><body>
-<header><a class="brand" href="/">${SITE_NAME}</a><nav><a href="/xrechnung.html">XRechnung</a><a href="/factur-x.html">Factur-X</a><a href="/e-factuur.html">E-factuur</a><a href="/e-invoicing-eu.html">EU overview</a></nav></header>
+<header><a class="brand" href="./">${SITE_NAME}</a><nav><a href="xrechnung.html">XRechnung</a><a href="factur-x.html">Factur-X</a><a href="e-factuur.html">E-factuur</a><a href="e-invoicing-eu.html">EU overview</a></nav></header>
 ${body.startsWith('<main') ? body : `<main class="prose">${body}</main>`}
-<footer>Free formatting tool, no legal or tax advice. Your invoice data stays in your browser. <a href="/privacy.html">Privacy</a> · <a href="/disclaimer.html">Disclaimer</a></footer>
+<footer>Free formatting tool, no legal or tax advice. Your invoice data stays in your browser. <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a></footer>
 ${analytics}
 </body></html>`;
 

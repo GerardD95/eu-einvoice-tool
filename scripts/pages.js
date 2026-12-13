@@ -18,7 +18,7 @@ export const pages = [
 <li><strong>VAT ID or tax number</strong> of the seller.</li>
 <li><strong>Totals</strong> must add up to the cent; VAT is calculated per rate and category.</li>
 </ul>
-<p><a href="/"><strong>Create an XRechnung (UBL) now</strong></a> or <a href="/">validate an existing file</a>. Processing happens locally in your browser.</p>
+<p><a href="./"><strong>Create an XRechnung (UBL) now</strong></a> or <a href="./">validate an existing file</a>. Processing happens locally in your browser.</p>
 <h2>Limits of this tool</h2>
 <p>The built-in checks implement a subset of the EN&nbsp;16931 and XRechnung business rules. They do not replace the official KoSIT validator with the full Schematron rule set; use that for final verification, especially for public-sector invoices.</p>
 ${official}`,
@@ -35,7 +35,7 @@ ${official}`,
 <tr><td>BASIC</td><td>Lines included, subset of EN 16931</td></tr>
 <tr><td><strong>EN 16931 (COMFORT)</strong></td><td>Full standard; what this tool generates</td></tr>
 <tr><td>EXTENDED</td><td>Additional business data</td></tr></table>
-<p><a href="/">Generate the EN&nbsp;16931 CII XML</a> in your browser. Embedding it in a PDF/A-3 is not part of this tool yet; the XML alone is accepted by many systems.</p>
+<p><a href="./">Generate the EN&nbsp;16931 CII XML</a> in your browser. Embedding it in a PDF/A-3 is not part of this tool yet; the XML alone is accepted by many systems.</p>
 <p>Note: under the German rules a PDF-only invoice no longer counts as an e-invoice; a structured format such as XRechnung or ZUGFeRD (profile EN&nbsp;16931 or above) is needed.</p>
 ${official}`,
   },
@@ -49,7 +49,7 @@ ${official}`,
 <li><strong>België:</strong> verplichte B2B e-facturatie via Peppol is gepland vanaf 2026 voor Belgische ondernemingen. Controleer de actuele regels bij de FOD Financiën.</li>
 <li><strong>Nederland:</strong> er is (nog) geen algemene B2B-verplichting; e-facturatie naar de overheid verloopt via Peppol. Duitse klanten kunnen wel een XRechnung of ZUGFeRD vragen.</li>
 </ul>
-<p><a href="/"><strong>Maak nu een UBL-/XRechnung-bestand</strong></a> (de interface is Engelstalig). Je gegevens verlaten je browser niet.</p>
+<p><a href="./"><strong>Maak nu een UBL-/XRechnung-bestand</strong></a> (de interface is Engelstalig). Je gegevens verlaten je browser niet.</p>
 <p><em>Dit is een hulpmiddel voor het opmaken van bestanden en geen juridisch of fiscaal advies. Controleer de regels en deadlines bij de overheid of je adviseur.</em></p>
 ${official}`,
   },
@@ -66,7 +66,7 @@ ${official}`,
 <tr><td>Poland</td><td>National KSeF system; mandatory phase-in starting 2026.</td></tr>
 <tr><td>Netherlands</td><td>No general B2B mandate yet; Peppol used for the public sector.</td></tr></table>
 <p>At EU level, the ViDA package introduces digital reporting and e-invoicing rules in the coming years.</p>
-<p><a href="/">Create or validate an e-invoice file</a> in your browser.</p>
+<p><a href="./">Create or validate an e-invoice file</a> in your browser.</p>
 ${official}`,
   },
   {

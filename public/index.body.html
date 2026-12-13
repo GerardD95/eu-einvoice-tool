@@ -1,7 +1,7 @@
 <main>
 <h1>Free EU e-invoice generator &amp; validator</h1>
 <p>Create <strong>XRechnung (UBL)</strong> and <strong>Factur-X / ZUGFeRD (CII, EN&nbsp;16931)</strong> invoice XML, or check an existing e-invoice file. Everything runs in your browser: <strong>your invoice data is never uploaded</strong>. No signup, no cookies.</p>
-<p class="banner"><strong>Formatting tool, not advice.</strong> This tool does not give legal or tax advice and does not replace the official KoSIT validator or your tax adviser. Its built-in checks cover core EN&nbsp;16931 / XRechnung rules only; always confirm important invoices with the official validator or your recipient. See <a href="/disclaimer.html">disclaimer</a>.</p>
+<p class="banner"><strong>Formatting tool, not advice.</strong> This tool does not give legal or tax advice and does not replace the official KoSIT validator or your tax adviser. Its built-in checks cover core EN&nbsp;16931 / XRechnung rules only; always confirm important invoices with the official validator or your recipient. See <a href="disclaimer.html">disclaimer</a>.</p>
 
 <div class="tabs" role="tablist">
   <button class="tab" role="tab" data-panel="p-gen" aria-selected="true">Create e-invoice</button>
@@ -15,6 +15,7 @@
 <label>Invoice number<input name="number"></label>
 <label>Issue date<input name="issueDate" type="date"></label>
 <label>Due date<input name="dueDate" type="date"></label>
+<label>Delivery / service date<input name="deliveryDate" type="date"></label>
 <label>Currency<input name="currency" value="EUR" maxlength="3"></label>
 <label>Buyer reference / Leitweg-ID<input name="buyerReference"></label>
 <label>Payment terms (optional)<input name="paymentTerms"></label>
@@ -60,11 +61,11 @@
 <section class="prose">
 <h2>Guides</h2>
 <ul>
-<li><a href="/xrechnung.html">XRechnung: what it is and how to create one</a></li>
-<li><a href="/factur-x.html">Factur-X / ZUGFeRD explained</a></li>
-<li><a href="/e-factuur.html">E-factuur maken (NL/BE)</a></li>
-<li><a href="/e-invoicing-eu.html">E-invoicing in the EU: country overview</a></li>
+<li><a href="xrechnung.html">XRechnung: what it is and how to create one</a></li>
+<li><a href="factur-x.html">Factur-X / ZUGFeRD explained</a></li>
+<li><a href="e-factuur.html">E-factuur maken (NL/BE)</a></li>
+<li><a href="e-invoicing-eu.html">E-invoicing in the EU: country overview</a></li>
 </ul>
 </section>
 </main>
-<script type="module" src="/app.js"></script>
+<script type="module" src="app.js"></script>

@@ -18,6 +18,7 @@ function readInvoice() {
     number: val('number'),
     issueDate: val('issueDate'),
     dueDate: val('dueDate'),
+    deliveryDate: val('deliveryDate'),
     currency: val('currency').toUpperCase(),
     buyerReference: val('buyerReference'),
     paymentTerms: val('paymentTerms'),
@@ -113,7 +114,7 @@ async function validateFile(file) {
 function loadExample() {
   const set = (n, v) => { $(`[name="${n}"]`).value = v; };
   Object.entries({
-    number: 'RE-2026-001', issueDate: '2026-03-01', dueDate: '2026-03-31', currency: 'EUR', buyerReference: '04011000-12345-34',
+    number: 'RE-2026-001', issueDate: '2026-03-01', dueDate: '2026-03-31', deliveryDate: '2026-02-28', currency: 'EUR', buyerReference: '04011000-12345-34',
     'seller.name': 'Muster Consulting GmbH', 'seller.street': 'Hauptstr. 1', 'seller.postcode': '10115', 'seller.city': 'Berlin', 'seller.country': 'DE', 'seller.vatId': 'DE123456789', 'seller.contactName': 'Erika Muster', 'seller.phone': '+49 30 1234567', 'seller.email': 'rechnung@example.de',
     'buyer.name': 'Beispiel AG', 'buyer.street': 'Marktplatz 2', 'buyer.postcode': '80331', 'buyer.city': 'München', 'buyer.country': 'DE', 'buyer.email': 'ap@example.com',
     iban: 'DE89 3704 0044 0532 0130 00', bic: 'COBADEFFXXX',
