@@ -47,6 +47,7 @@ await mkdir('dist/de', { recursive: true });
 await mkdir('dist/nl', { recursive: true });
 await cp('src', 'dist/src', { recursive: true });
 for (const f of ['style.css', 'app.js', '_headers']) await cp(`public/${f}`, `dist/${f}`);
+await cp('public/fonts', 'dist/fonts', { recursive: true });
 
 const urls = [];
 const homeAlts = Object.fromEntries(LANGS.map((l) => [l, homeSlug(l)]));
