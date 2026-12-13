@@ -14,6 +14,8 @@ const STORE = 'einvoice.seller.v1';
 const touched = new Set();
 let showAll = false;
 let dirty = false;
+const edited = new WeakSet();
+const markEdited = () => $$('#gen-form input,#gen-form select').forEach((el) => { if (el.value && el.type !== 'checkbox') edited.add(el); });
 
 function partyFrom(prefix) {
   const o = {};
@@ -137,12 +139,13 @@ function refresh() {
   const res = validateInvoice(inv, profile(), lang);
   const st = $('#status');
   st.className = `status ${res.errors.length ? (showAll ? 'bad' : 'idle') : 'good'}`;
-  st.textContent = res.errors.length ? T('statusBad', { n: res.errors.length }) : T('statusOk');
+  const nE = res.errors.length;
+  st.textContent = !nE ? T('statusOk') : !(dirty || showAll) ? (nE === 1 && ui(lang, 'statusMissing1') ? T('statusMissing1') : T('statusMissing', { n: nE })) : T('statusBad', { n: nE });
   markFields(res);
   const bad = new Set([...res.errors, ...res.warnings].map((i) => i.field));
   $$('#gen-form label').forEach((l) => {
     const el = l.querySelector('input,select,textarea');
-    l.classList.toggle('valid', !!el && el.type !== 'checkbox' && !!el.value.trim() && !bad.has(el.name || (el.dataset.f && `line.${el.closest('.line')?.dataset.n}.${el.dataset.f}`)));
+    l.classList.toggle('valid', !!el && edited.has(el) && el.type !== 'checkbox' && !!el.value.trim() && !bad.has(el.name || (el.dataset.f && `line.${el.closest('.line')?.dataset.n}.${el.dataset.f}`)));
   });
   $$('#steps li').forEach((li) => {
     const fs = $(`#s${li.dataset.step}`);
@@ -155,7 +158,7 @@ function refresh() {
   pill.textContent = !live ? T('pillIdle', { n }) : T(res.errors.length ? 'pillBad' : 'pillOk', { n, ok: okN });
   const miss = $('#missing');
   miss.innerHTML = '';
-  if (live) for (const i of res.errors) {
+  for (const i of res.errors) {
     const el = fieldEl(i.field); if (!el) continue;
     if (miss.children.length >= 3) break;
     const li = document.createElement('li'), b = document.createElement('button');
@@ -163,6 +166,8 @@ function refresh() {
     b.onclick = () => { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); };
     li.append(b); miss.append(li);
   }
+  $('#sbar-pill').textContent = pill.textContent; $('#sbar-pill').className = pill.className;
+  if (showAll && res.errors.some((i) => /^seller\.(contactName|phone|email)$/.test(i.field))) $('details.contact').open = true;
   for (const id of ['#gen-ubl', '#gen-cii']) { const b = $(id); b.classList.toggle('blocked', !!res.errors.length); b.setAttribute('aria-disabled', !!res.errors.length); }
   const xml = $('#xml');
   try { xml.textContent = res.errors.length ? '' : toUBL(inv); } catch { xml.textContent = ''; }
@@ -210,7 +215,7 @@ function defaults() {
 }
 
 function loadExample() {
-  dirty = true;
+  dirty = true; setTimeout(() => { markEdited(); refresh(); });
   const set = (n, v) => { $(`[name="${n}"]`).value = v; };
   Object.entries({
     number: 'RE-2026-001', issueDate: '2026-03-01', dueDate: '2026-03-31', deliveryDate: '2026-02-28', currency: 'EUR', buyerReference: '04011000-12345-34',
@@ -240,6 +245,7 @@ function loadSeller() {
     if (o.iban) $('[name=iban]').value = o.iban;
     if (o.bic) $('[name=bic]').value = o.bic;
     $('#remember').checked = true;
+    markEdited();
   } catch {}
 }
 
@@ -249,7 +255,7 @@ $('#gen-ubl').onclick = () => generate('ubl');
 $('#gen-cii').onclick = () => generate('cii');
 $('#forget').onclick = () => { try { localStorage.removeItem(STORE); } catch {} $('#remember').checked = false; };
 $('#gen-form').addEventListener('submit', (e) => e.preventDefault());
-$('#gen-form').addEventListener('input', () => { dirty = true; saveSeller(); refresh(); });
+$('#gen-form').addEventListener('input', (e) => { dirty = true; edited.add(e.target); saveSeller(); refresh(); });
 $('#gen-form').addEventListener('change', () => { saveSeller(); refresh(); });
 $('#gen-form').addEventListener('focusout', (e) => {
   const n = e.target.name || (e.target.dataset.f && `line.${e.target.closest('.line')?.dataset.n}.${e.target.dataset.f}`);
@@ -274,6 +280,14 @@ drop.ondragleave = () => drop.classList.remove('over');
 drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) validateFile(e.dataTransfer.files[0]); };
 $('#file').onchange = (e) => e.target.files[0] && validateFile(e.target.files[0]);
 
+$('#sbar-go').onclick = () => $('#live').scrollIntoView({ behavior: 'smooth', block: 'start' });
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => $('#sbar').classList.toggle('gone', e.isIntersecting), { threshold: 0.15 }).observe($('#live'));
+  const spy = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) $$('#steps li').forEach((li) => (li.dataset.step === e.target.id.slice(1) ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
+  }, { rootMargin: '-20% 0px -60% 0px' });
+  $$('#gen-form fieldset').forEach((f) => spy.observe(f));
+}
 addLine();
 loadSeller();
 defaults();

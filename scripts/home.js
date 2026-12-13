@@ -2,7 +2,7 @@
 const T = {
   en: {
     steps: ['Invoice', 'Seller', 'Buyer', 'Payment', 'Items'], preview: 'XML preview (UBL)', previewEmpty: 'Fill in the form to see the XML.',
-    chips: ['No upload', 'Open source (MIT)', 'Checked with KoSIT 1.6.3', 'XRechnung', 'ZUGFeRD', 'UBL', 'CII'], live: 'Live check', net: 'Net', vatL: 'VAT', gross: 'Total',
+    chips: ['No upload', 'Checked with KoSIT 1.6.3', 'XRechnung', 'ZUGFeRD'], live: 'Live check', net: 'Net', vatL: 'VAT', gross: 'Total',
     title: 'Create XRechnung & Factur-X e-invoices free, in your browser',
     description: 'Create and check EN 16931 e-invoices (XRechnung UBL, Factur-X/ZUGFeRD CII XML) for free. No signup, no upload: your data stays in your browser.',
     h1: 'Create and validate e-invoices for free',
@@ -17,7 +17,7 @@ const T = {
     taxId: 'Tax number (if no VAT ID)', contactName: 'Contact person', phone: 'Phone', email: 'E-mail', emailOpt: 'E-mail (optional)',
     payment: 'Payment', iban: 'IBAN', bic: 'BIC (optional)',
     lines: 'Line items (net prices)', add: '+ Add line', profile: 'Validation profile', pXr: 'XRechnung (Germany, strict)', pEn: 'EN 16931 only',
-    dlUbl: 'Download XRechnung', dlCii: 'Download ZUGFeRD XML', tagUbl: 'UBL · .xml', tagCii: 'CII · .xml', ciiShort: 'XML only, no PDF.', waitShort: 'ZUGFeRD-PDF in the works → waitlist', more: 'More about this', eg: 'e.g.', checking: '{n} rules will be checked', missing: 'Still to fill in:', hint: 'Not valid yet. See the list above.',
+    contactH: 'Contact (required for XRechnung)', dlUbl: 'Download XRechnung', dlCii: 'Download ZUGFeRD XML', tagUbl: 'UBL · .xml', tagCii: 'CII · .xml', ciiShort: 'XML only, no PDF.', waitShort: 'ZUGFeRD-PDF in the works → waitlist', more: 'More about this', eg: 'e.g.', checking: '{n} rules will be checked', missing: 'Still to fill in:', hint: 'Not valid yet. See the list above.',
     ciiNote: 'This is the XML only, not a PDF. A Factur-X/ZUGFeRD <em>PDF</em> needs the XML embedded in a PDF/A-3 file; this tool does not do that yet. XML-only is accepted by many systems and is valid as a German e-invoice when sent as XML.',
     successH: 'Downloaded. What next?',
     successBody: 'Passed the built-in checks (core EN&nbsp;16931 / XRechnung rules). Before sending an important invoice, run the file through the <a href="https://github.com/itplr-kosit/validator" rel="noopener">official KoSIT validator</a>, then send it by e-mail or upload it to your customer\'s portal as agreed.',
@@ -33,7 +33,7 @@ const T = {
   },
   de: {
     steps: ['Rechnung', 'Verkäufer', 'Käufer', 'Zahlung', 'Positionen'], preview: 'XML-Vorschau (UBL)', previewEmpty: 'Füllen Sie das Formular aus, um die XML zu sehen.',
-    chips: ['Kein Upload', 'Open Source (MIT)', 'Geprüft mit KoSIT 1.6.3', 'XRechnung', 'ZUGFeRD', 'UBL', 'CII'], live: 'Live-Prüfung', net: 'Netto', vatL: 'USt', gross: 'Brutto',
+    chips: ['Kein Upload', 'Geprüft mit KoSIT 1.6.3', 'XRechnung', 'ZUGFeRD'], live: 'Live-Prüfung', net: 'Netto', vatL: 'USt', gross: 'Brutto',
     title: 'XRechnung & ZUGFeRD kostenlos erstellen und prüfen',
     description: 'XRechnung (UBL) und ZUGFeRD/Factur-X (CII) kostenlos erstellen und prüfen. Direkt im Browser, ohne Anmeldung, ohne Upload. Prüfung gegen XRechnung 3.0.2.',
     h1: 'XRechnung &amp; ZUGFeRD kostenlos erstellen und prüfen',
@@ -48,7 +48,7 @@ const T = {
     taxId: 'Steuernummer (falls keine USt-IdNr.)', contactName: 'Ansprechpartner', phone: 'Telefon', email: 'E-Mail', emailOpt: 'E-Mail (optional)',
     payment: 'Zahlung', iban: 'IBAN', bic: 'BIC (optional)',
     lines: 'Positionen (Nettopreise)', add: '+ Position hinzufügen', profile: 'Prüfprofil', pXr: 'XRechnung (Deutschland, streng)', pEn: 'Nur EN 16931',
-    dlUbl: 'XRechnung laden', dlCii: 'ZUGFeRD-XML laden', tagUbl: 'UBL · .xml', tagCii: 'CII · .xml', ciiShort: 'Nur XML, kein PDF.', waitShort: 'ZUGFeRD-PDF in Arbeit → Warteliste', more: 'Mehr dazu', eg: 'z. B.', checking: '{n} Regeln werden geprüft', missing: 'Noch auszufüllen:', hint: 'Noch nicht gültig. Siehe Liste oben.',
+    contactH: 'Kontakt (Pflicht bei XRechnung)', dlUbl: 'XRechnung laden', dlCii: 'ZUGFeRD-XML laden', tagUbl: 'UBL · .xml', tagCii: 'CII · .xml', ciiShort: 'Nur XML, kein PDF.', waitShort: 'ZUGFeRD-PDF in Arbeit → Warteliste', more: 'Mehr dazu', eg: 'z. B.', checking: '{n} Regeln werden geprüft', missing: 'Noch auszufüllen:', hint: 'Noch nicht gültig. Siehe Liste oben.',
     ciiNote: 'Das ist nur die XML-Datei, kein PDF. Ein ZUGFeRD-<em>PDF</em> (PDF mit eingebettetem XML) folgt noch und erfordert die Einbettung des XML in eine PDF/A-3-Datei; das bietet dieses Tool noch nicht. Als reine XML-Datei versendet gilt sie bereits als E-Rechnung im Sinne des UStG.',
     successH: 'Heruntergeladen. Wie geht es weiter?',
     successBody: 'Die eingebauten Prüfungen (Kernregeln EN&nbsp;16931 / XRechnung) wurden bestanden. Prüfen Sie wichtige Rechnungen vor dem Versand zusätzlich mit dem <a href="https://github.com/itplr-kosit/validator" rel="noopener">offiziellen KoSIT-Validator</a> und senden Sie die Datei dann per E-Mail oder Peppol-Zugangspunkt, wie mit Ihrem Kunden vereinbart.',
@@ -64,7 +64,7 @@ const T = {
   },
   nl: {
     steps: ['Factuur', 'Verkoper', 'Koper', 'Betaling', 'Regels'], preview: 'XML-voorbeeld (UBL)', previewEmpty: 'Vul het formulier in om de XML te zien.',
-    chips: ['Geen upload', 'Open source (MIT)', 'Getest met KoSIT 1.6.3', 'XRechnung', 'ZUGFeRD', 'UBL', 'CII'], live: 'Live controle', net: 'Netto', vatL: 'Btw', gross: 'Totaal',
+    chips: ['Geen upload', 'Getest met KoSIT 1.6.3', 'XRechnung', 'ZUGFeRD'], live: 'Live controle', net: 'Netto', vatL: 'Btw', gross: 'Totaal',
     title: 'Gratis e-factuur maken: XRechnung & Factur-X in je browser',
     description: 'Maak gratis een XRechnung of e-factuur (EN 16931, UBL/CII) en controleer die. Direct in je browser, zonder account, zonder upload.',
     h1: 'Duitse klant die een XRechnung vraagt? Maak hem gratis in je browser',
@@ -79,7 +79,7 @@ const T = {
     taxId: 'Fiscaal nummer (alleen als je geen btw-nummer hebt)', contactName: 'Contactpersoon', phone: 'Telefoon', email: 'E-mail', emailOpt: 'E-mail (optioneel)',
     payment: 'Betaling', iban: 'IBAN', bic: 'BIC (optioneel)',
     lines: 'Factuurregels (netto prijzen)', add: '+ Regel toevoegen', profile: 'Controleprofiel', pXr: 'XRechnung (Duitsland, streng)', pEn: 'Alleen EN 16931',
-    dlUbl: 'XRechnung downloaden', dlCii: 'ZUGFeRD-XML downloaden', tagUbl: 'UBL · .xml', tagCii: 'CII · .xml', ciiShort: 'Alleen XML, geen pdf.', waitShort: 'Factur-X-pdf in de maak → wachtlijst', more: 'Meer hierover', eg: 'bijv.', checking: '{n} regels worden gecontroleerd', missing: 'Nog invullen:', hint: 'Nog niet geldig. Zie de lijst hierboven.',
+    contactH: 'Contactgegevens (verplicht bij XRechnung)', dlUbl: 'XRechnung downloaden', dlCii: 'ZUGFeRD-XML downloaden', tagUbl: 'UBL · .xml', tagCii: 'CII · .xml', ciiShort: 'Alleen XML, geen pdf.', waitShort: 'Factur-X-pdf in de maak → wachtlijst', more: 'Meer hierover', eg: 'bijv.', checking: '{n} regels worden gecontroleerd', missing: 'Nog invullen:', hint: 'Nog niet geldig. Zie de lijst hierboven.',
     ciiNote: 'Dit is alleen het XML-bestand, geen pdf. Een Factur-X-/ZUGFeRD-<em>pdf</em> vraagt om het XML ingebed in een PDF/A-3-bestand; dat doet deze tool nog niet. Veel systemen accepteren de XML ook los.',
     successH: 'Gedownload. En nu?',
     successBody: 'De ingebouwde controles (kernregels EN&nbsp;16931 / XRechnung) zijn doorstaan. Controleer belangrijke facturen voor verzending ook met de <a href="https://github.com/itplr-kosit/validator" rel="noopener">officiële KoSIT-validator</a> en verstuur het bestand daarna zoals afgesproken met je klant (e-mail of portaal).',
@@ -109,7 +109,7 @@ export function homeBody(lang, { support }) {
   const party = (p, opt) => `<div class="grid pgrid">
 ${L(`${p}.name`, t.name, 'autocomplete="organization"', 'c6')}${L(`${p}.street`, t.street, '', 'c6')}${L(`${p}.postcode`, t.postcode, '', 'c2')}${L(`${p}.city`, t.city, '', 'c4')}
 ${L(`${p}.country`, t.country, `maxlength="2" list="countries" value="${cc}" autocapitalize="characters"`, 'c2')}${L(`${p}.vatId`, opt ? t.vatIdOpt : t.vatId, `placeholder="${t.eg} ${{ en: 'DE123456789', de: 'DE123456789', nl: 'NL123456789B01' }[lang]}"`, 'c4')}
-${p === 'seller' ? L('seller.taxId', t.taxId, '', 'c6') + L('seller.contactName', t.contactName, '', 'c6') + L('seller.phone', t.phone, 'type="tel"', 'c3') + L('seller.email', t.email, 'type="email"', 'c3') : L('buyer.email', t.emailOpt, 'type="email"', 'c6')}
+${p === 'seller' ? L('seller.taxId', t.taxId, '', 'c6') + `<details class="contact c6" open><summary>${t.contactH}</summary><div class="grid pgrid">` + L('seller.contactName', t.contactName, '', 'c6') + L('seller.phone', t.phone, 'type="tel"', 'c3') + L('seller.email', t.email, 'type="email"', 'c3') + '</div></details>' : L('buyer.email', t.emailOpt, 'type="email"', 'c6')}
 </div>`;
   return `<main id="main" data-lang="${lang}" data-support="${support}">
 <div class="hero"><div class="hero-text">
@@ -137,7 +137,7 @@ ${L('currency', t.currency, 'value="EUR" maxlength="3"')}${L('buyerReference', t
 <label class="check"><input type="checkbox" id="remember"> ${t.save}</label><small>${t.saveHint}</small> <button type="button" class="link" id="forget">${t.clear}</button></fieldset>
 <fieldset id="s2"><legend>${t.buyer}</legend>${party('buyer', true)}</fieldset>
 </div>
-<fieldset id="s3"><legend>${t.payment}</legend><div class="grid">${L('iban', t.iban, 'autocomplete="off" placeholder="${t.eg} DE89 3704 0044 0532 0130 00"')}${L('bic', t.bic)}</div></fieldset>
+<fieldset id="s3"><legend>${t.payment}</legend><div class="grid">${L('iban', t.iban, `autocomplete="off" placeholder="${t.eg} DE89 3704 0044 0532 0130 00"`)}${L('bic', t.bic)}</div></fieldset>
 <fieldset id="s4"><legend>${t.lines}</legend>
 <div id="lines" class="lines"></div>
 <div class="actions"><button type="button" class="ghost" id="add-line">${t.add}</button></div>
@@ -145,7 +145,7 @@ ${L('currency', t.currency, 'value="EUR" maxlength="3"')}${L('buyerReference', t
 <label class="prof">${t.profile}<select name="profile"><option value="xrechnung">${t.pXr}</option><option value="en16931">${t.pEn}</option></select></label>
 <div id="gen-issues" aria-live="polite"></div>
 </form>
-<aside class="side" aria-label="${t.live}">
+<aside class="side" id="live" aria-label="${t.live}">
 <h2>${t.live}</h2>
 <dl id="totals" aria-live="polite"></dl>
 <p id="pill" class="pill" role="status"></p>
@@ -161,6 +161,7 @@ ${L('currency', t.currency, 'value="EUR" maxlength="3"')}${L('buyerReference', t
 <div id="success" class="success" hidden tabindex="-1"><h3>${t.successH}</h3><p>${t.successBody}</p><p>${t.support.replace('{support}', support)}</p><p>${wl(t.wait)}</p></div>
 </aside>
 </div>
+<div class="sbar" id="sbar"><span id="sbar-pill" class="pill idle"></span><button type="button" id="sbar-go">${t.dlUbl}</button></div>
 <datalist id="countries">${['DE', 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'CH', 'GB'].map((c) => `<option value="${c}">`).join('')}</datalist>
 </section>
 <section id="p-val" class="panel" role="tabpanel" aria-labelledby="t-val" hidden>

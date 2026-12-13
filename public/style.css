@@ -12,7 +12,7 @@
   --brand:#e8d9a8;--brand-fg:#161a24;--link:#8db2f0;--good:#5fd1b5;--good-bg:#133229;--bad:#ff9d85;--bad-bg:#3a1a14;--warn:#f0c46a;--warn-bg:#352a10;--shadow:none}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 var(--sans);color:var(--ink);background:var(--paper);background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 2.4rem;background-attachment:local;background-position:0 -1px;overflow-wrap:anywhere}
+body{margin:0;font:16px/1.6 var(--sans);color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){body{background-image:none}}
 a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
 header,main,footer{max-width:1120px;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
@@ -166,3 +166,22 @@ details.more{margin:.4rem 0 .8rem}details.more summary{cursor:pointer;font-size:
 .line .l-desc{grid-column:1/6}.line .rm{grid-column:6;grid-row:1}
 }
 label.prof::after,label.valid:has(select)::after{content:none}label.valid>select{padding-right:.65rem}
+
+/* pass 3 */
+input,select{background:#fff;border-color:color-mix(in srgb,var(--ink) 35%,transparent);border-bottom-width:1px}
+@media(prefers-color-scheme:dark){input,select{background:var(--sheet)}}
+.steps li[aria-current=step] a{border-color:var(--ink);background:var(--sheet);font-weight:600}
+details.contact{border:0;padding:0;margin:0}
+details.contact>summary{cursor:pointer;font:600 .82rem var(--sans);color:var(--ink-2);margin:.2rem 0 .6rem}
+details.contact .pgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.line .rm{font-size:.85rem}
+.sbar{display:none}
+@media(max-width:960px){
+ .sbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;gap:.7rem;align-items:center;justify-content:space-between;padding:.55rem .9rem calc(.55rem + env(safe-area-inset-bottom));background:var(--sheet);border-top:2px solid var(--ink);box-shadow:0 -6px 16px -10px rgba(20,33,61,.4)}
+ .sbar.gone{display:none}
+ .sbar .pill{margin:0;font-size:.78rem}.sbar button{flex:none;min-height:2.5rem;padding:.4rem .9rem}
+ body{padding-bottom:4rem}
+}
+@media(max-width:700px){
+ .line label:nth-of-type(5){order:6;grid-column:1/-1}.line .rm{order:7;grid-column:1/-1;width:auto;justify-self:end;min-height:2.2rem;padding:.2rem .6rem;border-color:transparent;background:transparent}
+}

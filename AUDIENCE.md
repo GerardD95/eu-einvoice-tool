@@ -37,7 +37,7 @@ Invoice form like Lexoffice/sevDesk: sections Rechnung / Verkäufer / Käufer / 
 **References they already trust:** lexoffice, sevDesk, Moneybird, ELSTER, DATEV. Common traits: off-white surfaces, restrained colour, form-first layout, a summary of totals always visible, a clear "ready/not ready" state.
 
 **Identity: "Belegmappe" (document folder).**
-- Palette: paper off-white (`#f7f5ef`) with faint ledger rules, ink navy text, one teal-green (`#0b6b58`) reserved for "valid". Red and amber appear only for validation. Dark mode keeps the same roles.
+- Palette: paper off-white (`#f7f5ef`), white input fields, ink navy text, one teal-green (`#0b6b58`) reserved for "valid". Red and amber appear only for validation. Dark mode keeps the same roles.
 - Type: IBM Plex Sans (self-hosted WOFF2, OFL, no third-party requests) for UI; serif headings for the "official document" feel; monospace for IDs, IBAN, VAT numbers, amounts and XML; tabular numerals for money.
 - Layout: form left, sticky "live check" right (totals, "Gültig ✓ n/n Regeln" pill, download buttons, XML preview). Five-step indicator links to the sections. Seller and buyer sit side by side. Single column under 960px; line items become stacked cards on phones.
 - Trust chips (no upload, MIT, KoSIT-checked, XRechnung / ZUGFeRD / UBL / CII) sit directly under the hero, because trust questions come first for this audience.
