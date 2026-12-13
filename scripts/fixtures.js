@@ -17,6 +17,11 @@ export const cases = {
     buyer: { name: 'Acme BV', street: 'Dorpsstraat 1', city: 'Utrecht', postcode: '3511 AB', country: 'NL', vatId: 'NL123456789B01', email: 'ap@acme.example' },
     vatExemptionReason: 'Reverse charge', lines: [{ description: 'Service', quantity: 1, unit: 'C62', unitPrice: 1000, vatCategory: 'AE' }],
   }),
+  kleinunternehmer: Object.assign(base(), {
+    seller: { name: 'Anna Beispiel', street: 'Gartenweg 3', city: 'Leipzig', postcode: '04109', country: 'DE', taxId: '232/123/45678', contactName: 'Anna Beispiel', phone: '+49341123456', email: 'anna@example.de' },
+    vatExemptionReason: 'Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG',
+    lines: [{ description: 'Webdesign', quantity: 8, unit: 'HUR', unitPrice: 70, vatCategory: 'E' }],
+  }),
   exempt: Object.assign(base(), { vatExemptionReason: 'Steuerfrei nach §4 UStG', lines: [{ description: 'Schulung', quantity: 2, unit: 'DAY', unitPrice: 400, vatCategory: 'E' }] }),
 };
 

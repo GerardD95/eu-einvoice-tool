@@ -5,7 +5,7 @@ Free, stateless, client-side generator and validator for EU e-invoices: **XRechn
 - Invoice data never leaves the browser; no backend, no database, no cookies.
 - Create: form -> UBL (XRechnung 3.0 / Peppol BIS) or CII XML.
 - Validate: drop a UBL/CII file -> core EN 16931 + XRechnung (BR-DE) rule checks, IBAN checksum, totals consistency.
-- SEO guide pages (EN/NL), sitemap, robots, JSON-LD, security headers.
+- Native UI and guide pages in DE / NL / EN (`/`, `/de/`, `/nl/`) with hreflang, sitemap, robots, JSON-LD, security headers. Inline field validation (IBAN mod-97, VAT ID patterns), mobile line cards, opt-in localStorage for seller data. Audience notes: [AUDIENCE.md](AUDIENCE.md).
 
 > **Not legal or tax advice.** The built-in validator covers a *subset* of business rules and is not a replacement for the official KoSIT validator/Schematron. Generated files must be verified before use in production.
 
@@ -13,6 +13,8 @@ Free, stateless, client-side generator and validator for EU e-invoices: **XRechn
 CI runs `scripts/kosit-validate.sh`, which validates generated UBL and CII invoices (standard, mixed VAT rates, reverse charge, exempt, no BIC/due date) with the official KoSIT validator 1.6.3 and the XRechnung 3.0.2 configuration (2026-08-31). All 8 fixtures pass schema and Schematron. Run locally with Java 11+: `./scripts/kosit-validate.sh`. The in-browser checker is a subset of these rules; the official validator remains authoritative.
 
 ## Known limitations (MVP)
+- The Factur-X/ZUGFeRD button outputs the CII XML only; PDF/A-3 embedding is not implemented and the UI says so.
+- The Impressum is a minimal non-commercial notice; full operator details are needed before any monetization.
 - No PDF/A-3 embedding for Factur-X (XML only). PDF/A-3 conformance (XMP metadata, ICC output intent, embedded fonts) is not reasonably achievable client-side with a small dependency-free tool, so it is out of scope for now.
 - The browser validator does not run the full Schematron / code lists.
 - CII output uses the plain EN 16931 guideline ID (Factur-X/ZUGFeRD), not the XRechnung CII customization.

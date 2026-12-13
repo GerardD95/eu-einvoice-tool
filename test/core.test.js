@@ -88,3 +88,15 @@ test('zero-rate category S is rejected, reverse charge needs reason', () => {
   inv2.lines[0].vatCategory = 'AE';
   assert.ok(validateInvoice(inv2).warnings.some((e) => e.rule === 'BR-E-10'));
 });
+
+test('validation messages are localized and carry a field', async () => {
+  const { validateInvoice, vatIdPlausible } = await import('../src/invoice.js');
+  const bad = { lines: [], seller: {}, buyer: {}, payment: { iban: 'DE89 3704 0044 0532 0130 01' } };
+  const de = validateInvoice(bad, 'xrechnung', 'de');
+  assert.ok(de.errors.some((e) => e.field === 'number' && /Rechnungsnummer/.test(e.message)));
+  assert.ok(de.errors.some((e) => e.field === 'iban'));
+  const nl = validateInvoice(bad, 'xrechnung', 'nl');
+  assert.ok(nl.errors.some((e) => /factuurnummer/i.test(e.message)));
+  assert.ok(vatIdPlausible('DE123456789') && !vatIdPlausible('DE12345'));
+  assert.ok(vatIdPlausible('NL123456789B01'));
+});

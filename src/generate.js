@@ -16,12 +16,14 @@ export function toUBL(inv) {
   const cur = esc(inv.currency);
   const t = computeTotals(inv);
   const party = (p, tag_) => {
-    const vat = p.vatId ? tag('cac:PartyTaxScheme', tag('cbc:CompanyID', esc(p.vatId.replace(/\s/g, ''))) + '<cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>') : '';
+    const vat = (p.vatId ? tag('cac:PartyTaxScheme', tag('cbc:CompanyID', esc(p.vatId.replace(/\s/g, ''))) + '<cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>') : '') +
+      (p.taxId ? tag('cac:PartyTaxScheme', tag('cbc:CompanyID', esc(p.taxId.trim())) + '<cac:TaxScheme><cbc:ID>LOC</cbc:ID></cac:TaxScheme>') : '');
     const contact = p.contactName || p.phone || p.email
       ? tag('cac:Contact', opt(p.contactName, (v) => `<cbc:Name>${v}</cbc:Name>`) + opt(p.phone, (v) => `<cbc:Telephone>${v}</cbc:Telephone>`) + opt(p.email, (v) => `<cbc:ElectronicMail>${v}</cbc:ElectronicMail>`))
       : '';
     return tag(tag_, tag('cac:Party',
       opt(p.email, (v) => `<cbc:EndpointID schemeID="EM">${v}</cbc:EndpointID>`) +
+      (!p.vatId && p.taxId ? `<cac:PartyIdentification><cbc:ID>${esc(p.taxId.trim())}</cbc:ID></cac:PartyIdentification>` : '') +
       `<cac:PartyName><cbc:Name>${esc(p.name)}</cbc:Name></cac:PartyName>` +
       tag('cac:PostalAddress',
         opt(p.street, (v) => `<cbc:StreetName>${v}</cbc:StreetName>`) +
@@ -77,6 +79,7 @@ export function toCII(inv) {
   const cur = esc(inv.currency);
   const t = computeTotals(inv);
   const party = (p, name) => tag(`ram:${name}`,
+    (!p.vatId && p.taxId ? `<ram:ID>${esc(p.taxId.trim())}</ram:ID>` : '') +
     `<ram:Name>${esc(p.name)}</ram:Name>` +
     (p.contactName || p.phone || p.email
       ? tag('ram:DefinedTradeContact',
@@ -90,6 +93,7 @@ export function toCII(inv) {
       opt(p.city, (v) => `<ram:CityName>${v}</ram:CityName>`) +
       `<ram:CountryID>${esc(p.country)}</ram:CountryID>`) +
     opt(p.email, (v) => `<ram:URIUniversalCommunication><ram:URIID schemeID="EM">${v}</ram:URIID></ram:URIUniversalCommunication>`) +
+    opt(p.taxId?.trim(), (v) => `<ram:SpecifiedTaxRegistration><ram:ID schemeID="FC">${v}</ram:ID></ram:SpecifiedTaxRegistration>`) +
     opt(p.vatId?.replace(/\s/g, ''), (v) => `<ram:SpecifiedTaxRegistration><ram:ID schemeID="VA">${v}</ram:ID></ram:SpecifiedTaxRegistration>`));
   const lines = inv.lines.map((l, i) => {
     const cat = l.vatCategory || 'S';

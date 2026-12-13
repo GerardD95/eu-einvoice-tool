@@ -1,33 +1,34 @@
 import { toUBL, toCII } from './src/generate.js';
 import { parseInvoiceXml } from './src/parse.js';
 import { validateInvoice, computeTotals } from './src/invoice.js';
+import { ui } from './src/i18n.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const lang = $('main')?.dataset.lang || 'en';
+const T = (k, p) => ui(lang, k, p);
 const val = (name) => ($(`[name="${name}"]`)?.value ?? '').trim();
+const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SELLER_KEYS = ['name', 'street', 'postcode', 'city', 'country', 'vatId', 'taxId', 'contactName', 'phone', 'email'];
+const STORE = 'einvoice.seller.v1';
+const touched = new Set();
+let showAll = false;
 
 function partyFrom(prefix) {
   const o = {};
-  for (const k of ['name', 'street', 'postcode', 'city', 'country', 'vatId', 'contactName', 'phone', 'email']) o[k] = val(`${prefix}.${k}`);
+  for (const k of ['name', 'street', 'postcode', 'city', 'country', 'vatId', 'taxId', 'contactName', 'phone', 'email']) o[k] = val(`${prefix}.${k}`);
   o.country = o.country.toUpperCase();
   return o;
 }
 
 function readInvoice() {
   return {
-    number: val('number'),
-    issueDate: val('issueDate'),
-    dueDate: val('dueDate'),
-    deliveryDate: val('deliveryDate'),
-    currency: val('currency').toUpperCase(),
-    buyerReference: val('buyerReference'),
-    paymentTerms: val('paymentTerms'),
-    note: val('note'),
+    number: val('number'), issueDate: val('issueDate'), dueDate: val('dueDate'), deliveryDate: val('deliveryDate'),
+    currency: val('currency').toUpperCase(), buyerReference: val('buyerReference'), paymentTerms: val('paymentTerms'), note: val('note'),
     vatExemptionReason: val('vatExemptionReason'),
-    seller: partyFrom('seller'),
-    buyer: partyFrom('buyer'),
+    seller: partyFrom('seller'), buyer: partyFrom('buyer'),
     payment: { iban: val('iban'), bic: val('bic') },
-    lines: $$('#lines tr').map((tr) => ({
+    lines: $$('#lines .line').map((tr) => ({
       description: $('[data-f=description]', tr).value.trim(),
       quantity: $('[data-f=quantity]', tr).value,
       unit: $('[data-f=unit]', tr).value,
@@ -38,30 +39,66 @@ function readInvoice() {
   };
 }
 
+const opts = (m, cur) => Object.entries(m).map(([k, v]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${v}</option>`).join('');
+
 function addLine(d = {}) {
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td><input data-f="description" aria-label="Description" value=""></td>
-    <td><input data-f="quantity" type="number" step="any" aria-label="Quantity" value="1"></td>
-    <td><select data-f="unit" aria-label="Unit"><option value="C62">piece</option><option value="HUR">hour</option><option value="DAY">day</option><option value="MON">month</option><option value="KGM">kg</option></select></td>
-    <td><input data-f="unitPrice" type="number" step="any" aria-label="Unit price (net)"></td>
-    <td><select data-f="vatCategory" aria-label="VAT category"><option value="S">S standard</option><option value="Z">Z zero</option><option value="E">E exempt</option><option value="AE">AE reverse charge</option><option value="K">K intra-EU</option><option value="G">G export</option><option value="O">O outside scope</option></select></td>
-    <td><input data-f="vatRate" type="number" step="any" aria-label="VAT %" value="19"></td>
-    <td><button type="button" class="ghost" aria-label="Remove line">✕</button></td>`;
-  for (const [k, v] of Object.entries(d)) $(`[data-f=${k}]`, tr).value = v;
-  $('button', tr).onclick = () => { tr.remove(); refresh(); };
-  $('#lines').append(tr);
+  const n = $$('#lines .line').length + 1;
+  const row = document.createElement('div');
+  row.className = 'line';
+  row.innerHTML = `
+    <label class="l-desc">${T('desc')}<input data-f="description" autocomplete="off"></label>
+    <label>${T('qty')}<input data-f="quantity" type="number" inputmode="decimal" step="any" value="1"></label>
+    <label>${T('unit')}<select data-f="unit">${opts(T('units'), 'C62')}</select></label>
+    <label>${T('price')}<input data-f="unitPrice" type="number" inputmode="decimal" step="any"></label>
+    <label>${T('cat')}<select data-f="vatCategory">${opts(T('cats'), 'S')}</select></label>
+    <label>${T('rate')}<input data-f="vatRate" type="number" inputmode="decimal" step="any" value="19"></label>
+    <button type="button" class="ghost rm" aria-label="${T('remove')}">✕ <span>${T('remove')}</span></button>`;
+  for (const [k, v] of Object.entries(d)) $(`[data-f=${k}]`, row).value = v;
+  $('.rm', row).onclick = () => { row.remove(); renumber(); refresh(); };
+  $('[data-f=vatCategory]', row).addEventListener('change', (e) => {
+    $('[data-f=vatRate]', row).value = e.target.value === 'S' ? 19 : 0;
+  });
+  $('#lines').append(row);
+  renumber();
+}
+function renumber() {
+  $$('#lines .line').forEach((row, i) => {
+    row.dataset.n = i + 1;
+    $$('[data-f]', row).forEach((el) => el.setAttribute('aria-label', `${T('line', { n: i + 1 })}: ${el.closest('label').firstChild.textContent}`));
+  });
 }
 
-function renderIssues(el, { errors, warnings }) {
-  const li = (arr, cls) => arr.map((i) => `<li class="${cls}"><code>${i.rule}</code> ${escapeHtml(i.message)}</li>`).join('');
-  el.innerHTML = (errors.length || warnings.length)
-    ? `<ul class="issues">${li(errors, 'err')}${li(warnings, 'warn')}</ul>`
-    : '<p class="ok">No problems found by the built-in checks.</p>';
-  if (!errors.length && warnings.length) el.insertAdjacentHTML('afterbegin', '<p class="ok">No errors, but check the warnings:</p>');
-  if (errors.length) el.insertAdjacentHTML('afterbegin', `<p class="bad">${errors.length} error(s):</p>`);
+function fieldEl(field) {
+  const m = /^line\.(\d+)\.(\w+)$/.exec(field || '');
+  if (m) return $(`#lines .line[data-n="${m[1]}"] [data-f=${m[2]}]`);
+  return $(`#gen-form [name="${field}"]`);
 }
-const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function markFields(res) {
+  $$('#gen-form [aria-invalid]').forEach((el) => {
+    el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby');
+    el.closest('label')?.querySelector('.fe')?.remove();
+  });
+  let first = null;
+  for (const i of [...res.errors, ...res.warnings]) {
+    const el = fieldEl(i.field);
+    if (!el || !(showAll || touched.has(i.field))) continue;
+    const isErr = res.errors.includes(i);
+    const label = el.closest('label');
+    if (label.querySelector('.fe')) continue;
+    const id = `fe-${Math.random().toString(36).slice(2, 8)}`;
+    label.insertAdjacentHTML('beforeend', `<small class="fe ${isErr ? 'err' : 'warn'}" id="${id}">${escapeHtml(i.message)}</small>`);
+    if (isErr) { el.setAttribute('aria-invalid', 'true'); first ??= el; }
+    el.setAttribute('aria-describedby', id);
+  }
+  return first;
+}
+
+function renderIssues(el, { errors, warnings }, summaryOnly = false) {
+  const li = (arr, cls) => arr.map((i) => `<li class="${cls}">${escapeHtml(i.message)} <code>${i.rule}</code></li>`).join('');
+  if (!errors.length && !warnings.length) { el.innerHTML = `<p class="ok">${T('none')}</p>`; return; }
+  el.innerHTML = `${errors.length ? `<p class="bad">${T('errs', { n: errors.length })}</p>` : `<p class="ok">${T('noneWarn')}</p>`}<ul class="issues">${li(errors, 'err')}${li(warnings, 'warn')}</ul>`;
+}
 
 function download(name, content, type = 'application/xml') {
   const a = document.createElement('a');
@@ -71,28 +108,34 @@ function download(name, content, type = 'application/xml') {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-function profile() { return $('[name=profile]').value; }
+const profile = () => $('[name=profile]').value;
 
 function refresh() {
   const inv = readInvoice();
   const t = computeTotals(inv);
-  $('#totals').textContent = `Net ${t.lineTotal.toFixed(2)} + VAT ${t.taxTotal.toFixed(2)} = ${t.grandTotal.toFixed(2)} ${inv.currency || ''}`;
-  renderIssues($('#gen-issues'), validateInvoice(inv, profile()));
+  $('#totals').textContent = T('totals', { net: t.lineTotal.toFixed(2), vat: t.taxTotal.toFixed(2), gross: t.grandTotal.toFixed(2), cur: inv.currency });
+  const res = validateInvoice(inv, profile(), lang);
+  markFields(res);
+  if (showAll) renderIssues($('#gen-issues'), res); else $('#gen-issues').innerHTML = '';
+  return res;
 }
 
 function generate(kind) {
+  showAll = true;
+  $('#success').hidden = true;
   const inv = readInvoice();
-  const res = validateInvoice(inv, kind === 'ubl' ? 'xrechnung' : profile());
+  const res = validateInvoice(inv, kind === 'ubl' ? 'xrechnung' : profile(), lang);
   renderIssues($('#gen-issues'), res);
-  if (res.errors.length) { $('#gen-issues').scrollIntoView({ block: 'nearest' }); return; }
+  const first = markFields(res);
+  if (res.errors.length) { (first || $('#gen-issues')).focus?.(); $('#gen-issues').scrollIntoView({ block: 'nearest' }); return; }
   const safe = (inv.number || 'invoice').replace(/[^\w.-]+/g, '_');
   if (kind === 'ubl') download(`${safe}_xrechnung_ubl.xml`, toUBL(inv));
-  else download(`${safe}_facturx.xml`, toCII(inv));
+  else download(`${safe}_cii.xml`, toCII(inv));
+  const s = $('#success'); s.hidden = false; s.focus();
   track(`generate_${kind}`);
 }
 
 function track(name) {
-  // Optional, cookieless, no personal data: only fires if Plausible/Umami-style script is present.
   try { window.plausible?.(name); } catch {}
 }
 
@@ -101,14 +144,19 @@ async function validateFile(file) {
   try {
     const src = await file.text();
     const { syntax, invoice } = parseInvoiceXml(src);
-    const prof = $('[name=valprofile]').value;
-    $('#val-summary').textContent = `${file.name}: ${syntax} invoice ${invoice.number || '(no number)'}, ${invoice.lines.length} line(s)${invoice.customization ? ', profile ' + invoice.customization : ''}`;
-    renderIssues(out, validateInvoice(invoice, prof));
+    $('#val-summary').textContent = T('summary', { file: file.name, syntax, num: invoice.number || T('noNumber'), lines: invoice.lines.length });
+    renderIssues(out, validateInvoice(invoice, $('[name=valprofile]').value, lang));
     track('validate');
   } catch (e) {
     $('#val-summary').textContent = file.name;
-    out.innerHTML = `<p class="bad">Could not read this file: ${escapeHtml(e.message)}</p>`;
+    out.innerHTML = `<p class="bad">${escapeHtml(T('cantRead', { e: e.message }))}</p>`;
   }
+}
+
+const iso = (d) => d.toISOString().slice(0, 10);
+function defaults() {
+  const today = new Date(), due = new Date(Date.now() + 14 * 864e5);
+  for (const [n, v] of [['issueDate', iso(today)], ['dueDate', iso(due)], ['deliveryDate', iso(today)]]) if (!val(n)) $(`[name=${n}]`).value = v;
 }
 
 function loadExample() {
@@ -124,21 +172,58 @@ function loadExample() {
   refresh();
 }
 
-$('#add-line').onclick = () => { addLine(); refresh(); };
+function saveSeller() {
+  try {
+    if (!$('#remember').checked) return;
+    const o = {};
+    for (const k of SELLER_KEYS) o[k] = val(`seller.${k}`);
+    o.iban = val('iban'); o.bic = val('bic');
+    localStorage.setItem(STORE, JSON.stringify(o));
+  } catch {}
+}
+function loadSeller() {
+  try {
+    const o = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (!o) return;
+    for (const k of SELLER_KEYS) if (o[k]) $(`[name="seller.${k}"]`).value = o[k];
+    if (o.iban) $('[name=iban]').value = o.iban;
+    if (o.bic) $('[name=bic]').value = o.bic;
+    $('#remember').checked = true;
+  } catch {}
+}
+
+$('#add-line').onclick = () => { addLine(); refresh(); $$('#lines .line').at(-1).querySelector('input').focus(); };
 $('#example').onclick = loadExample;
 $('#gen-ubl').onclick = () => generate('ubl');
 $('#gen-cii').onclick = () => generate('cii');
+$('#forget').onclick = () => { try { localStorage.removeItem(STORE); } catch {} $('#remember').checked = false; };
 $('#gen-form').addEventListener('submit', (e) => e.preventDefault());
-$('#gen-form').addEventListener('input', refresh);
-$$('.tab').forEach((b) => (b.onclick = () => {
-  $$('.tab').forEach((x) => x.setAttribute('aria-selected', x === b));
+$('#gen-form').addEventListener('input', () => { saveSeller(); refresh(); });
+$('#gen-form').addEventListener('change', () => { saveSeller(); refresh(); });
+$('#gen-form').addEventListener('focusout', (e) => {
+  const n = e.target.name || (e.target.dataset.f && `line.${e.target.closest('.line')?.dataset.n}.${e.target.dataset.f}`);
+  if (n) { touched.add(n); refresh(); }
+});
+const tabs = $$('.tab');
+function selectTab(b) {
+  tabs.forEach((x) => { x.setAttribute('aria-selected', x === b); x.tabIndex = x === b ? 0 : -1; });
   $$('.panel').forEach((p) => (p.hidden = p.id !== b.dataset.panel));
-}));
+  b.focus();
+}
+tabs.forEach((b, i) => {
+  b.onclick = () => selectTab(b);
+  b.onkeydown = (e) => {
+    if (e.key === 'ArrowRight') selectTab(tabs[(i + 1) % tabs.length]);
+    if (e.key === 'ArrowLeft') selectTab(tabs[(i - 1 + tabs.length) % tabs.length]);
+  };
+});
 const drop = $('#drop');
 drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
 drop.ondragleave = () => drop.classList.remove('over');
 drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) validateFile(e.dataTransfer.files[0]); };
 $('#file').onchange = (e) => e.target.files[0] && validateFile(e.target.files[0]);
 
-addLine({ vatRate: 19 });
+addLine();
+loadSeller();
+defaults();
 refresh();

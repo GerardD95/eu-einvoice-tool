@@ -5,7 +5,7 @@ const official = `<p><small>Sources and official information: <a href="https://e
 
 export const pages = [
   {
-    slug: 'xrechnung', lang: 'en',
+    slug: 'xrechnung', lang: 'en', alt: { de: 'de/xrechnung-erstellen', nl: 'nl/peppol' },
     title: 'XRechnung: create and validate an XRechnung invoice (free)',
     description: 'What XRechnung is, which fields are mandatory (Leitweg-ID, seller contact) and how to create an XRechnung UBL file for free in your browser.',
     body: `<h1>XRechnung: what it is and how to create one</h1>
@@ -24,7 +24,7 @@ export const pages = [
 ${official}`,
   },
   {
-    slug: 'factur-x', lang: 'en',
+    slug: 'factur-x', lang: 'en', alt: { de: 'de/zugferd' },
     title: 'Factur-X / ZUGFeRD explained and a free XML generator',
     description: 'Factur-X and ZUGFeRD are hybrid PDF+XML e-invoices. Learn the profiles and generate the EN 16931 XML for free, client-side.',
     body: `<h1>Factur-X / ZUGFeRD explained</h1>
@@ -40,37 +40,23 @@ ${official}`,
 ${official}`,
   },
   {
-    slug: 'e-factuur', lang: 'nl',
-    title: 'E-factuur maken: gratis UBL/XRechnung generator en validator',
-    description: 'Maak gratis een e-factuur (UBL / XRechnung / Factur-X) of controleer een bestaand bestand, volledig in je browser.',
-    body: `<h1>E-factuur maken (NL/BE)</h1>
-<p>Een e-factuur is een gestructureerd XML-bestand dat een computer rechtstreeks kan verwerken, in tegenstelling tot een pdf. In Europa is de norm EN&nbsp;16931; veelgebruikte syntaxen zijn UBL en CII, en het Peppol-netwerk wordt veel gebruikt voor verzending.</p>
-<ul>
-<li><strong>België:</strong> verplichte B2B e-facturatie via Peppol is gepland vanaf 2026 voor Belgische ondernemingen. Controleer de actuele regels bij de FOD Financiën.</li>
-<li><strong>Nederland:</strong> er is (nog) geen algemene B2B-verplichting; e-facturatie naar de overheid verloopt via Peppol. Duitse klanten kunnen wel een XRechnung of ZUGFeRD vragen.</li>
-</ul>
-<p><a href="./"><strong>Maak nu een UBL-/XRechnung-bestand</strong></a> (de interface is Engelstalig). Je gegevens verlaten je browser niet.</p>
-<p><em>Dit is een hulpmiddel voor het opmaken van bestanden en geen juridisch of fiscaal advies. Controleer de regels en deadlines bij de overheid of je adviseur.</em></p>
-${official}`,
-  },
-  {
-    slug: 'e-invoicing-eu', lang: 'en',
+    slug: 'e-invoicing-eu', lang: 'en', alt: { de: 'de/e-rechnung-pflicht', nl: 'nl/e-factureren-verplicht' },
     title: 'E-invoicing in the EU: country overview (informal)',
     description: 'Informal overview of B2B e-invoicing obligations in Germany, Belgium, France, Poland and the Netherlands, with links to official sources.',
     body: `<h1>E-invoicing in the EU: informal overview</h1>
 <p><strong>Not legal or tax advice.</strong> Dates below are summaries and may change; always check the official source.</p>
-<table><tr><th>Country</th><th>Summary (verify!)</th></tr>
-<tr><td>Germany</td><td>Businesses must be able to <em>receive</em> structured e-invoices since 1 Jan 2025. Issuing obligations phase in with transition periods (larger businesses first, 2027 and 2028). Formats: XRechnung, ZUGFeRD (EN 16931 profile or above).</td></tr>
-<tr><td>Belgium</td><td>B2B e-invoicing via Peppol planned to be mandatory from 2026.</td></tr>
-<tr><td>France</td><td>Reform based on certified platforms, phased from September 2026. Factur-X is one of the accepted formats.</td></tr>
-<tr><td>Poland</td><td>National KSeF system; mandatory phase-in starting 2026.</td></tr>
-<tr><td>Netherlands</td><td>No general B2B mandate yet; Peppol used for the public sector.</td></tr></table>
+<table><tr><th>Country</th><th>Status (checked against official sources, see links)</th></tr>
+<tr><td>Germany</td><td>Receiving structured e-invoices (EN&nbsp;16931, e.g. XRechnung or ZUGFeRD) is mandatory for domestic B2B since <strong>1 Jan 2025</strong>. Issuing: transition until the end of 2026; for businesses with prior-year turnover up to €800,000, until the end of 2027. In practice: mandatory issuing from <strong>1 Jan 2027</strong> (turnover above €800,000) and <strong>1 Jan 2028</strong> (all others). Source: <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html" rel="noopener">BMF FAQ E-Rechnung</a>.</td></tr>
+<tr><td>Belgium</td><td>B2B e-invoicing (structured invoices between VAT-liable businesses, usually via Peppol) is mandatory from <strong>1 Jan 2026</strong> (law of 6 Feb 2024). Source: <a href="https://ec.europa.eu/digital-building-blocks/sites/spaces/einvoicingcountrysheets/pages/881983566/Poland" rel="noopener">EC country sheet</a> and <a href="https://einvoice.fgov.be/" rel="noopener">FOD Financiën</a>.</td></tr>
+<tr><td>France</td><td>Phased reform via accredited platforms: from <strong>1 Sept 2026</strong> all businesses must be able to receive e-invoices and large and mid-size companies must issue them; small businesses follow on <strong>1 Sept 2027</strong>. Not re-verified here on the DGFiP site (it was unreachable); check <a href="https://www.impots.gouv.fr/professionnel/e-facturation" rel="noopener">impots.gouv.fr</a>.</td></tr>
+<tr><td>Poland</td><td>KSeF (national e-invoicing system) is being phased in during 2026; the Ministry of Finance portal states KSeF applies to <strong>everyone from 1 Jan 2027</strong>. Source: <a href="https://ksef.podatki.gov.pl/" rel="noopener">ksef.podatki.gov.pl</a>.</td></tr>
+<tr><td>Netherlands</td><td>No general B2B mandate yet; Peppol is used for public-sector invoicing.</td></tr></table>
 <p>At EU level, the ViDA package introduces digital reporting and e-invoicing rules in the coming years.</p>
 <p><a href="./">Create or validate an e-invoice file</a> in your browser.</p>
 ${official}`,
   },
   {
-    slug: 'privacy', lang: 'en',
+    slug: 'privacy', lang: 'en', alt: { de: 'de/datenschutz', nl: 'nl/privacy' },
     title: 'Privacy',
     description: 'How the EU E-Invoice Tool handles your data: invoice data stays in your browser.',
     body: `<h1>Privacy</h1>
@@ -79,7 +65,7 @@ ${official}`,
 <p>The site is hosted on a static-hosting provider that may process technical request data (such as IP addresses) in server logs.</p>`,
   },
   {
-    slug: 'disclaimer', lang: 'en',
+    slug: 'disclaimer', lang: 'en', alt: { de: 'de/haftungsausschluss', nl: 'nl/disclaimer' },
     title: 'Disclaimer',
     description: 'This tool is a formatting aid and provides no legal or tax advice.',
     body: `<h1>Disclaimer</h1>
