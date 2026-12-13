@@ -136,7 +136,7 @@ export const UI = {
     line: 'Position {n}',
     unsupported: 'Nicht unterstütztes Wurzelelement <{n}>. Erwartet wird eine UBL-Invoice oder eine CII-CrossIndustryInvoice.',
     units: { C62: 'Stück', HUR: 'Stunde', DAY: 'Tag', MON: 'Monat', KGM: 'kg' },
-    cats: { S: 'S Regelsteuersatz', Z: 'Z Nullsatz', E: 'E steuerbefreit', AE: 'AE Reverse Charge', K: 'K innergemeinschaftlich', G: 'G Ausfuhr', O: 'O nicht steuerbar' },
+    cats: { S: 'S Regelsteuersatz', Z: 'Z Nullsatz', E: 'E steuerbefreit', AE: 'AE Reverse-Charge (§ 13b UStG)', K: 'K innergemeinschaftlich', G: 'G Ausfuhr', O: 'O nicht steuerbar' },
     desc: 'Bezeichnung', qty: 'Menge', unit: 'Einheit', price: 'Einzelpreis (netto)', cat: 'Steuerkategorie', rate: 'USt %',
   },
   nl: {

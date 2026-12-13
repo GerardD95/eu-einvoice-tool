@@ -52,7 +52,7 @@ ${srcDe}`,
 <tr><td>ab 1. Januar 2028</td><td>Ausstellen von E-Rechnungen ist für alle Pflicht.</td></tr></table>
 <p>Kleinbetragsrechnungen (bis 250 €) und Fahrausweise sind ausgenommen. Auch Kleinunternehmer müssen E-Rechnungen empfangen können; sie sind von der Ausstellungspflicht nach § 34a UStDV ausgenommen.</p>
 <p><a href="./"><strong>Jetzt kostenlos eine XRechnung erstellen</strong></a></p>
-<p>Quelle: <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html" rel="noopener">BMF, FAQ zur E-Rechnung</a>.</p>
+<p>Stand: Dezember 2026. Quelle: <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html" rel="noopener">BMF, FAQ zur E-Rechnung</a>.</p>
 ${srcDe}`,
   },
   {

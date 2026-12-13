@@ -26,16 +26,17 @@ const T = {
     nav: [['xrechnung.html', 'XRechnung'], ['factur-x.html', 'Factur-X'], ['e-invoicing-eu.html', 'EU overview']],
     footer: 'Free formatting tool, no legal or tax advice. Your invoice data stays in your browser. Checked against XRechnung 3.0.2 and KoSIT validator 1.6.3.',
     privacy: ['privacy.html', 'Privacy'], disclaimer: ['disclaimer.html', 'Disclaimer'], impressum: ['impressum.html', 'Legal notice'],
+    wait: 'Want a ZUGFeRD <em>PDF</em> (PDF/A-3 with embedded XML)? <a href="{wl}" rel="noopener">Join the waitlist</a> (opens a GitHub issue, no e-mail needed).',
     errTitle: 'Please fix the highlighted fields',
   },
   de: {
     title: 'XRechnung & ZUGFeRD kostenlos erstellen und prüfen',
     description: 'XRechnung (UBL) und ZUGFeRD/Factur-X (CII) kostenlos erstellen und prüfen. Direkt im Browser, ohne Anmeldung, ohne Upload. Prüfung gegen XRechnung 3.0.2.',
     h1: 'XRechnung &amp; ZUGFeRD kostenlos erstellen und prüfen',
-    lead: 'Direkt im Browser, <strong>ohne Anmeldung, ohne Upload, ohne Cookies</strong>. Erzeugt XRechnung (UBL) und ZUGFeRD-/Factur-X-XML (EN&nbsp;16931).',
-    banner: 'Formatierungswerkzeug, keine Steuer- oder Rechtsberatung. <a href="{r}de/haftungsausschluss.html">Details</a>',
+    lead: 'Direkt im Browser, <strong>ohne Anmeldung, ohne Upload, ohne Cookies</strong>. Für Rechnungen an Behörden und Geschäftskunden, die seit 2025 E-Rechnungen verlangen. Erzeugt XRechnung (UBL) und ZUGFeRD-/Factur-X-XML (EN&nbsp;16931).',
+    banner: 'Reines Hilfsmittel zur Erstellung, keine Steuer- oder Rechtsberatung. <a href="{r}de/haftungsausschluss.html">Details</a>',
     tabGen: 'E-Rechnung erstellen', tabVal: 'Datei prüfen',
-    example: 'Beispiel einfügen', save: 'Meine Absenderdaten in diesem Browser merken', saveHint: 'Nur im Browser gespeichert (localStorage), nichts wird übertragen.', clear: 'Gespeicherte Daten löschen',
+    example: 'Beispiel einfügen', save: 'Meine Daten als Verkäufer in diesem Browser speichern', saveHint: 'Nur im Browser gespeichert (localStorage), nichts wird übertragen.', clear: 'Gespeicherte Daten löschen',
     invoice: 'Rechnung', number: 'Rechnungsnummer', issueDate: 'Rechnungsdatum', dueDate: 'Fälligkeitsdatum', deliveryDate: 'Liefer-/Leistungsdatum', currency: 'Währung',
     buyerReference: 'Leitweg-ID / Käuferreferenz', paymentTerms: 'Zahlungsbedingungen (optional)', note: 'Hinweis (optional)',
     exemption: 'Steuerbefreiungsgrund / Reverse-Charge-Hinweis', exemptionHint: 'Pflicht bei den Kategorien E, AE, K, G, O. Kleinunternehmer: Kategorie E mit „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“',
@@ -44,9 +45,9 @@ const T = {
     payment: 'Zahlung', iban: 'IBAN', bic: 'BIC (optional)',
     lines: 'Positionen (Nettopreise)', add: '+ Position hinzufügen', profile: 'Prüfprofil', pXr: 'XRechnung (Deutschland, streng)', pEn: 'Nur EN 16931',
     dlUbl: 'XRechnung herunterladen (UBL-XML)', dlCii: 'CII-XML herunterladen (ZUGFeRD-/Factur-X-Daten)',
-    ciiNote: 'Das ist nur die XML-Datei, kein PDF. Ein ZUGFeRD-/Factur-X-<em>PDF</em> erfordert die Einbettung des XML in eine PDF/A-3-Datei; das bietet dieses Tool noch nicht. Als reine XML-Datei versendet gilt sie als E-Rechnung.',
+    ciiNote: 'Das ist nur die XML-Datei, kein PDF. Ein ZUGFeRD-<em>PDF</em> (PDF mit eingebettetem XML) folgt noch und erfordert die Einbettung des XML in eine PDF/A-3-Datei; das bietet dieses Tool noch nicht. Als reine XML-Datei versendet gilt sie bereits als E-Rechnung im Sinne des UStG.',
     successH: 'Heruntergeladen. Wie geht es weiter?',
-    successBody: 'Die eingebauten Prüfungen (Kernregeln EN&nbsp;16931 / XRechnung) wurden bestanden. Prüfen Sie wichtige Rechnungen vor dem Versand zusätzlich mit dem <a href="https://github.com/itplr-kosit/validator" rel="noopener">offiziellen KoSIT-Validator</a> und senden Sie die Datei dann wie mit Ihrem Kunden vereinbart (E-Mail oder Portal).',
+    successBody: 'Die eingebauten Prüfungen (Kernregeln EN&nbsp;16931 / XRechnung) wurden bestanden. Prüfen Sie wichtige Rechnungen vor dem Versand zusätzlich mit dem <a href="https://github.com/itplr-kosit/validator" rel="noopener">offiziellen KoSIT-Validator</a> und senden Sie die Datei dann per E-Mail oder Peppol-Zugangspunkt, wie mit Ihrem Kunden vereinbart.',
     support: 'Kostenlos und Open Source. Wenn es Ihnen Zeit gespart hat: <a href="{support}" rel="noopener">Sagen Sie uns, was fehlt, oder unterstützen Sie das Projekt</a>.',
     valDrop: 'XML-Datei (UBL oder CII) hier ablegen oder', valChoose: 'Rechnungs-XML auswählen',
     guides: 'Ratgeber', skip: 'Zum Inhalt springen',
@@ -54,21 +55,22 @@ const T = {
     nav: [['de/xrechnung-erstellen.html', 'XRechnung'], ['de/zugferd.html', 'ZUGFeRD'], ['de/e-rechnung-pflicht.html', 'E-Rechnungspflicht']],
     footer: 'Kostenloses Formatierungswerkzeug, keine Rechts- oder Steuerberatung. Ihre Rechnungsdaten bleiben im Browser. Geprüft gegen XRechnung 3.0.2 und KoSIT-Validator 1.6.3.',
     privacy: ['de/datenschutz.html', 'Datenschutz'], disclaimer: ['de/haftungsausschluss.html', 'Haftungsausschluss'], impressum: ['de/impressum.html', 'Impressum'],
+    wait: 'ZUGFeRD-<em>PDF</em> (PDF/A-3 mit eingebettetem XML) gewünscht? <a href="{wl}" rel="noopener">Auf die Warteliste</a> (öffnet ein GitHub-Issue, keine E-Mail nötig).',
     errTitle: 'Bitte korrigieren Sie die markierten Felder',
   },
   nl: {
     title: 'Gratis e-factuur maken: XRechnung & Factur-X in je browser',
     description: 'Maak gratis een XRechnung of e-factuur (EN 16931, UBL/CII) en controleer die. Direct in je browser, zonder account, zonder upload.',
-    h1: 'Maak gratis een XRechnung of e-factuur',
-    lead: 'Direct in je browser, <strong>zonder account, zonder upload, zonder cookies</strong>. Maakt XRechnung (UBL) en Factur-X-/ZUGFeRD-XML (EN&nbsp;16931).',
-    banner: 'Opmaakhulpmiddel, geen belasting- of juridisch advies. <a href="{r}nl/disclaimer.html">Meer info</a>',
+    h1: 'Duitse klant die een XRechnung vraagt? Maak hem gratis in je browser',
+    lead: 'Maak en controleer e-facturen (XRechnung/UBL, Factur-X-/ZUGFeRD-XML, EN&nbsp;16931). <strong>Zonder account, zonder upload, zonder cookies</strong>: je gegevens blijven in je browser.',
+    banner: 'Hulpmiddel voor het opstellen van e-facturen, geen belasting- of juridisch advies. <a href="{r}nl/disclaimer.html">Meer info</a>',
     tabGen: 'E-factuur maken', tabVal: 'Bestand controleren',
     example: 'Voorbeeld invullen', save: 'Mijn gegevens als verkoper onthouden in deze browser', saveHint: 'Alleen opgeslagen in je browser (localStorage), er wordt niets verstuurd.', clear: 'Opgeslagen gegevens wissen',
-    invoice: 'Factuur', number: 'Factuurnummer', issueDate: 'Factuurdatum', dueDate: 'Vervaldatum', deliveryDate: 'Leverings-/dienstdatum', currency: 'Valuta',
+    invoice: 'Factuur', number: 'Factuurnummer', issueDate: 'Factuurdatum', dueDate: 'Vervaldatum', deliveryDate: 'Leverdatum / datum dienstverlening', currency: 'Valuta',
     buyerReference: 'Klantreferentie (Leitweg-ID bij Duitse overheden)', paymentTerms: 'Betalingsvoorwaarden (optioneel)', note: 'Opmerking (optioneel)',
     exemption: 'Reden btw-vrijstelling / btw verlegd', exemptionHint: 'Verplicht bij de categorieën E, AE, K, G, O. Bijvoorbeeld voor verlegde btw: "Btw verlegd".',
     seller: 'Verkoper (jij)', buyer: 'Koper', name: 'Naam / bedrijfsnaam', street: 'Straat en huisnummer', postcode: 'Postcode', city: 'Plaats', country: 'Land', vatId: 'Btw-nummer', vatIdOpt: 'Btw-nummer (optioneel)',
-    taxId: 'Fiscaal nummer (als je geen btw-nummer hebt)', contactName: 'Contactpersoon', phone: 'Telefoon', email: 'E-mail', emailOpt: 'E-mail (optioneel)',
+    taxId: 'Fiscaal nummer (alleen als je geen btw-nummer hebt)', contactName: 'Contactpersoon', phone: 'Telefoon', email: 'E-mail', emailOpt: 'E-mail (optioneel)',
     payment: 'Betaling', iban: 'IBAN', bic: 'BIC (optioneel)',
     lines: 'Factuurregels (netto prijzen)', add: '+ Regel toevoegen', profile: 'Controleprofiel', pXr: 'XRechnung (Duitsland, streng)', pEn: 'Alleen EN 16931',
     dlUbl: 'XRechnung downloaden (UBL-XML)', dlCii: 'CII-XML downloaden (Factur-X-/ZUGFeRD-data)',
@@ -82,15 +84,18 @@ const T = {
     nav: [['nl/e-factureren-verplicht.html', 'E-factureren'], ['nl/peppol.html', 'Peppol / XRechnung']],
     footer: 'Gratis opmaakhulpmiddel, geen juridisch of fiscaal advies. Je factuurgegevens blijven in je browser. Gecontroleerd tegen XRechnung 3.0.2 en KoSIT-validator 1.6.3.',
     privacy: ['nl/privacy.html', 'Privacy'], disclaimer: ['nl/disclaimer.html', 'Disclaimer'], impressum: ['nl/colofon.html', 'Colofon'],
+    wait: 'Een Factur-X-/ZUGFeRD-<em>pdf</em> (PDF/A-3 met ingebed XML) nodig? <a href="{wl}" rel="noopener">Zet je op de wachtlijst</a> (opent een GitHub-issue, geen e-mail nodig).',
     errTitle: 'Corrigeer de gemarkeerde velden',
   },
 };
 export const copy = T;
+const WAITLIST = 'https://github.com/GerardD95/eu-einvoice-tool/issues/new?title=Waitlist%3A%20ZUGFeRD%20PDF%2FA-3&body=I%20would%20use%20PDF%2FA-3%20embedding.';
 
 export function homeBody(lang, { support }) {
   const t = T[lang];
   const r = lang === 'en' ? '' : '../';
   const href = (u) => r + u;
+  const wl = (x) => x.replace('{wl}', WAITLIST);
   const L = (name, label, extra = '') => `<label>${label}<input name="${name}" ${extra}></label>`;
   const party = (p, opt) => `<div class="grid">
 ${L(`${p}.name`, t.name, 'autocomplete="organization"')}${L(`${p}.street`, t.street)}${L(`${p}.postcode`, t.postcode)}${L(`${p}.city`, t.city)}
@@ -127,8 +132,8 @@ ${L('currency', t.currency, 'value="EUR" maxlength="3"')}${L('buyerReference', t
 <button type="button" id="gen-ubl">${t.dlUbl}</button>
 <button type="button" id="gen-cii">${t.dlCii}</button>
 </div>
-<p class="note">${t.ciiNote}</p>
-<div id="success" class="success" hidden tabindex="-1"><h2>${t.successH}</h2><p>${t.successBody}</p><p>${t.support.replace('{support}', support)}</p></div>
+<p class="note">${t.ciiNote} ${wl(t.wait)}</p>
+<div id="success" class="success" hidden tabindex="-1"><h2>${t.successH}</h2><p>${t.successBody}</p><p>${t.support.replace('{support}', support)}</p><p>${wl(t.wait)}</p></div>
 </form>
 <datalist id="countries">${['DE', 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'CH', 'GB'].map((c) => `<option value="${c}">`).join('')}</datalist>
 </section>

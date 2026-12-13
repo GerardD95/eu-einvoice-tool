@@ -136,7 +136,7 @@ function generate(kind) {
 }
 
 function track(name) {
-  try { window.plausible?.(name); } catch {}
+  try { window.plausible?.(name, { props: { lang } }); } catch {}
 }
 
 async function validateFile(file) {
