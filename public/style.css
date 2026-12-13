@@ -185,3 +185,6 @@ details.contact .pgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:700px){
  .line label:nth-of-type(5){order:6;grid-column:1/-1}.line .rm{order:7;grid-column:1/-1;width:auto;justify-self:end;min-height:2.2rem;padding:.2rem .6rem;border-color:transparent;background:transparent}
 }
+
+.side-actions button.blocked{background:transparent;border:2px dashed var(--ink-2);color:var(--ink-2)}
+.sbar .pill{white-space:nowrap;flex:none}.sbar button{flex:1;max-width:none}

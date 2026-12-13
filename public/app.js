@@ -166,7 +166,7 @@ function refresh() {
     b.onclick = () => { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); };
     li.append(b); miss.append(li);
   }
-  $('#sbar-pill').textContent = pill.textContent; $('#sbar-pill').className = pill.className;
+  $('#sbar-pill').textContent = !live ? `0/${n}` : `${okN}/${n}${res.errors.length ? '' : ' ✓'}`; $('#sbar-pill').className = pill.className;
   if (showAll && res.errors.some((i) => /^seller\.(contactName|phone|email)$/.test(i.field))) $('details.contact').open = true;
   for (const id of ['#gen-ubl', '#gen-cii']) { const b = $(id); b.classList.toggle('blocked', !!res.errors.length); b.setAttribute('aria-disabled', !!res.errors.length); }
   const xml = $('#xml');

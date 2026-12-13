@@ -34,7 +34,7 @@ ${hreflang}
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:type" content="website">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head><body>
-<a class="skip" href="#main">${t.skip}</a>
+<a class="skip" href="#main">${t.skip}</a>${t.skipForm?`<a class="skip" href="#gen-form">${t.skipForm}</a>`:''}
 <header><a class="brand" href="./"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2h11l5 5v17H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 2v5h5M9 17l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${SITE_NAME}</a><nav aria-label="Menu">${t.nav.map(([u, l]) => `<a href="${r}${u}">${l}</a>`).join('')}</nav><div class="lang" aria-label="Language">${switcher}</div></header>
 ${body.startsWith('<main') ? body : `<main id="main" class="prose">${body}</main>`}
 <footer>${t.footer}<br><a href="${r}${t.privacy[0]}">${t.privacy[1]}</a> · <a href="${r}${t.disclaimer[0]}">${t.disclaimer[1]}</a> · <a href="${r}${t.impressum[0]}">${t.impressum[1]}</a> · <a href="https://github.com/GerardD95/eu-einvoice-tool" rel="noopener">GitHub (MIT)</a></footer>
