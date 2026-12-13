@@ -22,3 +22,5 @@ jobs:
         with: { path: dist }
       - id: d
         uses: actions/deploy-pages@v4
+      - name: Ping IndexNow (Bing, Yandex)
+        run: node scripts/indexnow.mjs dist

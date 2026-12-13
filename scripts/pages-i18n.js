@@ -62,7 +62,7 @@ ${srcDe}`,
     body: `<h1>Datenschutz</h1>
 <p>Rechnungsdaten, die Sie eingeben, und Dateien, die Sie auswählen, werden <strong>ausschließlich lokal in Ihrem Browser</strong> verarbeitet. Sie werden nicht an unsere Server übertragen und nicht gespeichert.</p>
 <p>Wenn Sie die Option „Meine Absenderdaten merken“ aktivieren, werden diese im localStorage Ihres Browsers gespeichert; Sie können sie jederzeit löschen.</p>
-<p>Derzeit setzen wir keine Cookies und keine Werbung ein. Gegebenenfalls nutzen wir künftig cookielose, aggregierte Reichweitenmessung (Seitenaufrufe, anonyme Klickzähler, niemals Rechnungsinhalte). Vor jeder Änderung wird diese Seite aktualisiert.</p>
+<p>Derzeit setzen wir keine Cookies und keine Werbung ein. Wir nutzen eine cookielose, aggregierte Reichweitenmessung (anonyme Zähler für Seitenaufrufe, Besuche und grobe Herkunft wie „Suchmaschine“; keine IP-Adressen, keine Kennungen, niemals Rechnungsinhalte). Vor jeder Änderung wird diese Seite aktualisiert.</p>
 <p>Die Seite wird bei GitHub Pages gehostet; der Hoster kann technische Zugriffsdaten (z.&nbsp;B. IP-Adressen) in Server-Logs verarbeiten.</p>`,
   },
   {
@@ -145,7 +145,7 @@ ${srcNl}`,
     body: `<h1>Privacy</h1>
 <p>Factuurgegevens die je invult en bestanden die je kiest worden <strong>alleen lokaal in je browser</strong> verwerkt. Ze worden niet naar onze servers gestuurd en niet bewaard.</p>
 <p>Zet je "Mijn gegevens als verkoper onthouden" aan, dan staan die in de localStorage van je browser. Je kunt ze altijd wissen.</p>
-<p>We gebruiken nu geen cookies en geen advertenties. Mogelijk komt er cookieloze, geaggregeerde statistiek (paginaweergaven, anonieme klikteller, nooit factuurinhoud). Deze pagina wordt dan eerst bijgewerkt.</p>
+<p>We gebruiken nu geen cookies en geen advertenties. We gebruiken cookieloze, geaggregeerde statistiek (anonieme tellers voor paginaweergaven, bezoeken en grove herkomst zoals 'zoekmachine'; geen IP-adressen, geen identificatie, nooit factuurinhoud). Deze pagina wordt eerst bijgewerkt bij wijzigingen.</p>
 <p>De site draait op GitHub Pages; de host kan technische gegevens (zoals IP-adressen) in serverlogs verwerken.</p>`,
   },
   {

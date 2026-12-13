@@ -61,7 +61,7 @@ ${official}`,
     description: 'How the EU E-Invoice Tool handles your data: invoice data stays in your browser.',
     body: `<h1>Privacy</h1>
 <p>Invoice data you enter or files you select are processed <strong>locally in your browser</strong>. They are not sent to our servers and are not stored.</p>
-<p>We use privacy-friendly, cookieless aggregate analytics (page views and anonymous button counts, never invoice content). No advertising cookies are set at present. If this changes (for example ads or affiliate links), this page will be updated first.</p>
+<p>We use privacy-friendly, cookieless aggregate analytics (anonymous counters for page views, visits and a coarse referrer bucket such as “search”; no IP addresses, no identifiers, never invoice content). No advertising cookies are set at present. If this changes (for example ads or affiliate links), this page will be updated first.</p>
 <p>The site is hosted on a static-hosting provider that may process technical request data (such as IP addresses) in server logs.</p>`,
   },
   {

@@ -39,6 +39,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 ${body.startsWith('<main') ? body : `<main id="main" class="prose">${body}</main>`}
 <footer>${t.footer}<br><a href="${r}${t.privacy[0]}">${t.privacy[1]}</a> · <a href="${r}${t.disclaimer[0]}">${t.disclaimer[1]}</a> · <a href="${r}${t.impressum[0]}">${t.impressum[1]}</a> · <a href="https://github.com/GerardD95/eu-einvoice-tool" rel="noopener">GitHub (MIT)</a></footer>
 ${analytics}
+<script src="${r}count.js" data-key="eu-einvoice-tool" defer></script>
 </body></html>`;
 };
 
@@ -46,7 +47,7 @@ await rm('dist', { recursive: true, force: true });
 await mkdir('dist/de', { recursive: true });
 await mkdir('dist/nl', { recursive: true });
 await cp('src', 'dist/src', { recursive: true });
-for (const f of ['style.css', 'app.js', '_headers']) await cp(`public/${f}`, `dist/${f}`);
+for (const f of ['style.css', 'app.js', 'count.js', '_headers', '149cfcec0aedd96df5bb1a2a0af5d48d.txt']) await cp(`public/${f}`, `dist/${f}`);
 await cp('public/fonts', 'dist/fonts', { recursive: true });
 
 const urls = [];
