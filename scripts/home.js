@@ -17,7 +17,7 @@ const T = {
     taxId: 'Tax number (if no VAT ID)', contactName: 'Contact person', phone: 'Phone', email: 'E-mail', emailOpt: 'E-mail (optional)',
     payment: 'Payment', iban: 'IBAN', bic: 'BIC (optional)',
     lines: 'Line items (net prices)', add: '+ Add line', profile: 'Validation profile', pXr: 'XRechnung (Germany, strict)', pEn: 'EN 16931 only',
-    dlUbl: 'Download XRechnung (UBL XML)', dlCii: 'Download CII XML (Factur-X / ZUGFeRD data)',
+    dlUbl: 'Download XRechnung', dlCii: 'Download ZUGFeRD XML', tagUbl: 'UBL · .xml', tagCii: 'CII · .xml', ciiShort: 'XML only, no PDF.', waitShort: 'ZUGFeRD-PDF in the works → waitlist', more: 'More about this', eg: 'e.g.', checking: '{n} rules will be checked', missing: 'Still to fill in:', hint: 'Not valid yet. See the list above.',
     ciiNote: 'This is the XML only, not a PDF. A Factur-X/ZUGFeRD <em>PDF</em> needs the XML embedded in a PDF/A-3 file; this tool does not do that yet. XML-only is accepted by many systems and is valid as a German e-invoice when sent as XML.',
     successH: 'Downloaded. What next?',
     successBody: 'Passed the built-in checks (core EN&nbsp;16931 / XRechnung rules). Before sending an important invoice, run the file through the <a href="https://github.com/itplr-kosit/validator" rel="noopener">official KoSIT validator</a>, then send it by e-mail or upload it to your customer\'s portal as agreed.',
@@ -48,7 +48,7 @@ const T = {
     taxId: 'Steuernummer (falls keine USt-IdNr.)', contactName: 'Ansprechpartner', phone: 'Telefon', email: 'E-Mail', emailOpt: 'E-Mail (optional)',
     payment: 'Zahlung', iban: 'IBAN', bic: 'BIC (optional)',
     lines: 'Positionen (Nettopreise)', add: '+ Position hinzufügen', profile: 'Prüfprofil', pXr: 'XRechnung (Deutschland, streng)', pEn: 'Nur EN 16931',
-    dlUbl: 'XRechnung herunterladen (UBL-XML)', dlCii: 'CII-XML herunterladen (ZUGFeRD-/Factur-X-Daten)',
+    dlUbl: 'XRechnung laden', dlCii: 'ZUGFeRD-XML laden', tagUbl: 'UBL · .xml', tagCii: 'CII · .xml', ciiShort: 'Nur XML, kein PDF.', waitShort: 'ZUGFeRD-PDF in Arbeit → Warteliste', more: 'Mehr dazu', eg: 'z. B.', checking: '{n} Regeln werden geprüft', missing: 'Noch auszufüllen:', hint: 'Noch nicht gültig. Siehe Liste oben.',
     ciiNote: 'Das ist nur die XML-Datei, kein PDF. Ein ZUGFeRD-<em>PDF</em> (PDF mit eingebettetem XML) folgt noch und erfordert die Einbettung des XML in eine PDF/A-3-Datei; das bietet dieses Tool noch nicht. Als reine XML-Datei versendet gilt sie bereits als E-Rechnung im Sinne des UStG.',
     successH: 'Heruntergeladen. Wie geht es weiter?',
     successBody: 'Die eingebauten Prüfungen (Kernregeln EN&nbsp;16931 / XRechnung) wurden bestanden. Prüfen Sie wichtige Rechnungen vor dem Versand zusätzlich mit dem <a href="https://github.com/itplr-kosit/validator" rel="noopener">offiziellen KoSIT-Validator</a> und senden Sie die Datei dann per E-Mail oder Peppol-Zugangspunkt, wie mit Ihrem Kunden vereinbart.',
@@ -79,7 +79,7 @@ const T = {
     taxId: 'Fiscaal nummer (alleen als je geen btw-nummer hebt)', contactName: 'Contactpersoon', phone: 'Telefoon', email: 'E-mail', emailOpt: 'E-mail (optioneel)',
     payment: 'Betaling', iban: 'IBAN', bic: 'BIC (optioneel)',
     lines: 'Factuurregels (netto prijzen)', add: '+ Regel toevoegen', profile: 'Controleprofiel', pXr: 'XRechnung (Duitsland, streng)', pEn: 'Alleen EN 16931',
-    dlUbl: 'XRechnung downloaden (UBL-XML)', dlCii: 'CII-XML downloaden (Factur-X-/ZUGFeRD-data)',
+    dlUbl: 'XRechnung downloaden', dlCii: 'ZUGFeRD-XML downloaden', tagUbl: 'UBL · .xml', tagCii: 'CII · .xml', ciiShort: 'Alleen XML, geen pdf.', waitShort: 'Factur-X-pdf in de maak → wachtlijst', more: 'Meer hierover', eg: 'bijv.', checking: '{n} regels worden gecontroleerd', missing: 'Nog invullen:', hint: 'Nog niet geldig. Zie de lijst hierboven.',
     ciiNote: 'Dit is alleen het XML-bestand, geen pdf. Een Factur-X-/ZUGFeRD-<em>pdf</em> vraagt om het XML ingebed in een PDF/A-3-bestand; dat doet deze tool nog niet. Veel systemen accepteren de XML ook los.',
     successH: 'Gedownload. En nu?',
     successBody: 'De ingebouwde controles (kernregels EN&nbsp;16931 / XRechnung) zijn doorstaan. Controleer belangrijke facturen voor verzending ook met de <a href="https://github.com/itplr-kosit/validator" rel="noopener">officiële KoSIT-validator</a> en verstuur het bestand daarna zoals afgesproken met je klant (e-mail of portaal).',
@@ -97,22 +97,27 @@ const T = {
 export const copy = T;
 const WAITLIST = 'https://github.com/GerardD95/eu-einvoice-tool/issues/new?title=Waitlist%3A%20ZUGFeRD%20PDF%2FA-3&body=I%20would%20use%20PDF%2FA-3%20embedding.';
 
+const INVOICE_SVG = `<svg class="hero-art" viewBox="0 0 220 250" aria-hidden="true" focusable="false"><g transform="rotate(3 110 125)"><rect x="20" y="14" width="170" height="220" rx="6" class="p-sheet"/><rect x="38" y="34" width="60" height="8" rx="2" class="p-ink"/><rect x="38" y="52" width="40" height="5" rx="2" class="p-line"/><g class="p-line"><rect x="38" y="84" width="134" height="4"/><rect x="38" y="98" width="134" height="4"/><rect x="38" y="112" width="134" height="4"/><rect x="38" y="126" width="100" height="4"/></g><rect x="108" y="160" width="64" height="2" class="p-ink"/><rect x="128" y="172" width="44" height="7" rx="2" class="p-ink"/><g transform="rotate(-12 70 190)"><circle cx="70" cy="190" r="26" class="p-stamp"/><path d="M57 190l9 9 17-19" class="p-tick"/></g></g></svg>`;
+
 export function homeBody(lang, { support }) {
   const t = T[lang];
   const r = lang === 'en' ? '' : '../';
   const href = (u) => r + u;
   const wl = (x) => x.replace('{wl}', WAITLIST);
-  const L = (name, label, extra = '') => `<label>${label}<input name="${name}" ${extra}></label>`;
-  const party = (p, opt) => `<div class="grid">
-${L(`${p}.name`, t.name, 'autocomplete="organization"')}${L(`${p}.street`, t.street)}${L(`${p}.postcode`, t.postcode)}${L(`${p}.city`, t.city)}
-${L(`${p}.country`, t.country, 'maxlength="2" list="countries" placeholder="DE" autocapitalize="characters"')}${L(`${p}.vatId`, opt ? t.vatIdOpt : t.vatId, 'placeholder="DE123456789"')}
-${p === 'seller' ? L('seller.taxId', t.taxId) + L('seller.contactName', t.contactName) + L('seller.phone', t.phone, 'type="tel"') + L('seller.email', t.email, 'type="email"') : L('buyer.email', t.emailOpt, 'type="email"')}
+  const L = (name, label, extra = '', cls = '') => `<label${cls ? ` class="${cls}"` : ''}>${label}<input name="${name}" ${extra}></label>`;
+  const cc = { en: '', de: 'DE', nl: 'NL' }[lang];
+  const party = (p, opt) => `<div class="grid pgrid">
+${L(`${p}.name`, t.name, 'autocomplete="organization"', 'c6')}${L(`${p}.street`, t.street, '', 'c6')}${L(`${p}.postcode`, t.postcode, '', 'c2')}${L(`${p}.city`, t.city, '', 'c4')}
+${L(`${p}.country`, t.country, `maxlength="2" list="countries" value="${cc}" autocapitalize="characters"`, 'c2')}${L(`${p}.vatId`, opt ? t.vatIdOpt : t.vatId, `placeholder="${t.eg} ${{ en: 'DE123456789', de: 'DE123456789', nl: 'NL123456789B01' }[lang]}"`, 'c4')}
+${p === 'seller' ? L('seller.taxId', t.taxId, '', 'c6') + L('seller.contactName', t.contactName, '', 'c6') + L('seller.phone', t.phone, 'type="tel"', 'c3') + L('seller.email', t.email, 'type="email"', 'c3') : L('buyer.email', t.emailOpt, 'type="email"', 'c6')}
 </div>`;
   return `<main id="main" data-lang="${lang}" data-support="${support}">
+<div class="hero"><div class="hero-text">
 <h1>${t.h1}</h1>
 <p class="lead">${t.lead}</p>
 <ul class="chips">${t.chips.map((c) => `<li>${c}</li>`).join('')}</ul>
 <p class="banner">${t.banner.replace('{r}', r)}</p>
+</div>${INVOICE_SVG}</div>
 <div class="tabs" role="tablist">
   <button class="tab" role="tab" id="t-gen" aria-controls="p-gen" data-panel="p-gen" aria-selected="true">${t.tabGen}</button>
   <button class="tab" role="tab" id="t-val" aria-controls="p-val" data-panel="p-val" aria-selected="false" tabindex="-1">${t.tabVal}</button>
@@ -132,7 +137,7 @@ ${L('currency', t.currency, 'value="EUR" maxlength="3"')}${L('buyerReference', t
 <label class="check"><input type="checkbox" id="remember"> ${t.save}</label><small>${t.saveHint}</small> <button type="button" class="link" id="forget">${t.clear}</button></fieldset>
 <fieldset id="s2"><legend>${t.buyer}</legend>${party('buyer', true)}</fieldset>
 </div>
-<fieldset id="s3"><legend>${t.payment}</legend><div class="grid">${L('iban', t.iban, 'autocomplete="off" placeholder="DE89 3704 0044 0532 0130 00"')}${L('bic', t.bic)}</div></fieldset>
+<fieldset id="s3"><legend>${t.payment}</legend><div class="grid">${L('iban', t.iban, 'autocomplete="off" placeholder="${t.eg} DE89 3704 0044 0532 0130 00"')}${L('bic', t.bic)}</div></fieldset>
 <fieldset id="s4"><legend>${t.lines}</legend>
 <div id="lines" class="lines"></div>
 <div class="actions"><button type="button" class="ghost" id="add-line">${t.add}</button></div>
@@ -145,11 +150,13 @@ ${L('currency', t.currency, 'value="EUR" maxlength="3"')}${L('buyerReference', t
 <dl id="totals" aria-live="polite"></dl>
 <p id="pill" class="pill" role="status"></p>
 <p id="status" class="status" role="status"></p>
+<ul id="missing" class="missing" aria-label="${t.missing}"></ul>
 <div class="side-actions">
-<button type="button" id="gen-ubl">${t.dlUbl}</button>
-<button type="button" id="gen-cii" class="secondary">${t.dlCii}</button>
+<button type="button" id="gen-ubl">${t.dlUbl} <small>${t.tagUbl}</small></button>
+<button type="button" id="gen-cii" class="secondary">${t.dlCii} <small>${t.tagCii}</small></button>
 </div>
-<p class="note">${t.ciiNote} ${wl(t.wait)}</p>
+<p class="note">${t.ciiShort} <a href="${WAITLIST}" rel="noopener">${t.waitShort}</a></p>
+<details class="more"><summary>${t.more}</summary><p class="note">${t.ciiNote}</p><p class="note">${wl(t.wait)}</p></details>
 <details class="xml"><summary>${t.preview}</summary><pre id="xml" tabindex="0" data-empty="${t.previewEmpty}"></pre></details>
 <div id="success" class="success" hidden tabindex="-1"><h3>${t.successH}</h3><p>${t.successBody}</p><p>${t.support.replace('{support}', support)}</p><p>${wl(t.wait)}</p></div>
 </aside>

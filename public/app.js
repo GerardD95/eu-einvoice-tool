@@ -13,6 +13,7 @@ const SELLER_KEYS = ['name', 'street', 'postcode', 'city', 'country', 'vatId', '
 const STORE = 'einvoice.seller.v1';
 const touched = new Set();
 let showAll = false;
+let dirty = false;
 
 function partyFrom(prefix) {
   const o = {};
@@ -110,11 +111,29 @@ function download(name, content, type = 'application/xml') {
 
 const profile = () => $('[name=profile]').value;
 
+const shown = {};
+function countUp(f) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('#totals [data-v]').forEach((el, i) => {
+    const to = +el.dataset.v, from = shown[i] ?? to;
+    shown[i] = to;
+    if (reduce || from === to) return;
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / 350);
+      el.textContent = f(from + (to - from) * (1 - (1 - k) ** 3));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
 function refresh() {
   const inv = readInvoice();
   const t = computeTotals(inv);
   const f = (n) => n.toFixed(2).replace('.', lang === 'en' ? '.' : ',');
-  $('#totals').innerHTML = `<div><dt>${T('net')}</dt><dd>${f(t.lineTotal)}</dd></div><div><dt>${T('vatL')}</dt><dd>${f(t.taxTotal)}</dd></div><div class="gross"><dt>${T('gross')}</dt><dd>${f(t.grandTotal)} <span>${escapeHtml(inv.currency)}</span></dd></div>`;
+  $('#totals').innerHTML = `<div><dt>${T('net')}</dt><dd data-v="${t.lineTotal}">${f(t.lineTotal)}</dd></div><div><dt>${T('vatL')}</dt><dd data-v="${t.taxTotal}">${f(t.taxTotal)}</dd></div><div class="gross"><dt>${T('gross')}</dt><dd><b data-v="${t.grandTotal}">${f(t.grandTotal)}</b> <span>${escapeHtml(inv.currency)}</span></dd></div>`;
+  countUp(f);
   const res = validateInvoice(inv, profile(), lang);
   const st = $('#status');
   st.className = `status ${res.errors.length ? (showAll ? 'bad' : 'idle') : 'good'}`;
@@ -128,11 +147,23 @@ function refresh() {
   $$('#steps li').forEach((li) => {
     const fs = $(`#s${li.dataset.step}`);
     const e = res.errors.some((i) => { const el = fieldEl(i.field); return el && fs.contains(el); });
-    li.className = e && showAll ? 'todo' : fs.querySelector('label.valid') ? 'done' : '';
+    li.className = e ? (showAll ? 'todo' : '') : dirty && fs.querySelector('label.valid') ? 'done' : '';
   });
   const pill = $('#pill'), n = res.total, okN = Math.max(0, n - res.errors.length);
-  pill.className = `pill ${res.errors.length ? (showAll ? 'bad' : 'idle') : 'good'}`;
-  pill.textContent = T(res.errors.length ? 'pillBad' : 'pillOk', { n, ok: okN });
+  const live = dirty || showAll;
+  pill.className = `pill ${res.errors.length ? (showAll ? 'bad' : 'idle') : live ? 'good' : 'idle'}`;
+  pill.textContent = !live ? T('pillIdle', { n }) : T(res.errors.length ? 'pillBad' : 'pillOk', { n, ok: okN });
+  const miss = $('#missing');
+  miss.innerHTML = '';
+  if (live) for (const i of res.errors) {
+    const el = fieldEl(i.field); if (!el) continue;
+    if (miss.children.length >= 3) break;
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'link'; b.textContent = (el.closest('label')?.firstChild?.textContent || i.field).trim();
+    b.onclick = () => { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); };
+    li.append(b); miss.append(li);
+  }
+  for (const id of ['#gen-ubl', '#gen-cii']) { const b = $(id); b.classList.toggle('blocked', !!res.errors.length); b.setAttribute('aria-disabled', !!res.errors.length); }
   const xml = $('#xml');
   try { xml.textContent = res.errors.length ? '' : toUBL(inv); } catch { xml.textContent = ''; }
   if (showAll) renderIssues($('#gen-issues'), res); else $('#gen-issues').innerHTML = '';
@@ -179,6 +210,7 @@ function defaults() {
 }
 
 function loadExample() {
+  dirty = true;
   const set = (n, v) => { $(`[name="${n}"]`).value = v; };
   Object.entries({
     number: 'RE-2026-001', issueDate: '2026-03-01', dueDate: '2026-03-31', deliveryDate: '2026-02-28', currency: 'EUR', buyerReference: '04011000-12345-34',
@@ -217,7 +249,7 @@ $('#gen-ubl').onclick = () => generate('ubl');
 $('#gen-cii').onclick = () => generate('cii');
 $('#forget').onclick = () => { try { localStorage.removeItem(STORE); } catch {} $('#remember').checked = false; };
 $('#gen-form').addEventListener('submit', (e) => e.preventDefault());
-$('#gen-form').addEventListener('input', () => { saveSeller(); refresh(); });
+$('#gen-form').addEventListener('input', () => { dirty = true; saveSeller(); refresh(); });
 $('#gen-form').addEventListener('change', () => { saveSeller(); refresh(); });
 $('#gen-form').addEventListener('focusout', (e) => {
   const n = e.target.name || (e.target.dataset.f && `line.${e.target.closest('.line')?.dataset.n}.${e.target.dataset.f}`);

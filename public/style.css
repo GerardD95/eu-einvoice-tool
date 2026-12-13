@@ -43,12 +43,12 @@ h2{font:700 1.35rem/1.25 var(--serif);margin:2rem 0 .6rem}
 form{counter-reset:sec}
 fieldset{border:0;margin:0 0 1.4rem;padding:0;counter-increment:sec}
 legend{display:flex;align-items:baseline;gap:.6rem;width:100%;padding:0 0 .35rem;margin-bottom:.8rem;border-bottom:1px solid var(--rule-2);font:700 1.15rem var(--serif)}
-legend::before{content:counter(sec,decimal-leading-zero);font:600 .8rem var(--mono);color:var(--muted)}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.8rem}
 label{display:flex;flex-direction:column;gap:.25rem;font-size:.82rem;font-weight:600;color:var(--ink-2);letter-spacing:.01em}
 input,select{font:400 1rem var(--sans);color:var(--ink);background:var(--paper);padding:.55rem .65rem;min-height:2.6rem;border:1px solid var(--rule-2);border-bottom-width:2px;border-radius:var(--r);width:100%;transition:border-color .15s,box-shadow .15s,background .15s}
 input:hover,select:hover{border-color:var(--ink-2)}
-input::placeholder{color:var(--muted);opacity:.6}
+input::placeholder{color:var(--muted);opacity:1;font-style:italic;font-weight:300}
 input[name$=vatId],input[name=iban],input[name=bic],input[name=number],input[name=buyerReference],input[name$=country],input[name$=taxId],input[name=currency]{font-family:var(--mono);font-size:.95rem}
 input:focus,select:focus{outline:0;border-color:var(--link);background:var(--sheet);box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 28%,transparent)}
 :focus-visible{outline:3px solid var(--link);outline-offset:2px}input:focus-visible,select:focus-visible{outline:0}
@@ -140,3 +140,29 @@ details.xml pre:empty::before{content:attr(data-empty);color:var(--muted);white-
 dd,.pill,.line input[data-f=quantity],.line input[data-f=unitPrice]{font-variant-numeric:tabular-nums}
 .pill.idle{background:var(--paper);color:var(--ink-2);border:1px solid var(--rule-2)}
 .status.idle{background:var(--paper);color:var(--ink-2);border-left-color:var(--rule-2)}
+
+/* pass 2 */
+.pgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pgrid .c6{grid-column:span 6}.pgrid .c4{grid-column:span 4}.pgrid .c3{grid-column:span 3}.pgrid .c2{grid-column:span 2}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem;align-items:center;background:var(--paper);position:relative;margin-bottom:1.2rem;clip-path:inset(0 -100vmax);box-shadow:0 0 0 100vmax var(--paper)}
+.hero h1{margin-top:2.2rem}
+.hero-art{width:100%;height:auto;max-height:15rem;filter:drop-shadow(0 8px 14px rgba(20,33,61,.18))}
+.p-sheet{fill:var(--sheet);stroke:var(--rule-2);stroke-width:1.5}.p-ink{fill:var(--ink)}.p-line{fill:var(--rule-2)}
+.p-stamp{fill:none;stroke:var(--good);stroke-width:4}.p-tick{fill:none;stroke:var(--good);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{display:none}}
+.side-actions button{display:flex;justify-content:space-between;align-items:center;gap:.6rem;text-align:left}
+.side-actions button small{font:500 .72rem var(--mono);opacity:.85;white-space:nowrap}
+.side-actions button.blocked{background:var(--rule);border-color:var(--rule-2);color:var(--ink-2);box-shadow:none;transform:none}
+.side-actions button.secondary.blocked{background:transparent}
+.missing{list-style:none;margin:-.4rem 0 .9rem;padding:0;font-size:.85rem}
+.missing li::before{content:"→ ";color:var(--muted)}
+.missing:empty{display:none}
+details.more{margin:.4rem 0 .8rem}details.more summary{cursor:pointer;font-size:.8rem;color:var(--link)}
+.work{align-items:start}
+.line label.valid>input,.line label.valid>select{padding-right:.65rem}
+@media(max-width:480px){.pgrid .c3{grid-column:span 6}}
+@media(min-width:701px){
+.line{grid-template-columns:.7fr 1.2fr 1.1fr 1.7fr .7fr auto}
+.line .l-desc{grid-column:1/6}.line .rm{grid-column:6;grid-row:1}
+}
+label.prof::after,label.valid:has(select)::after{content:none}label.valid>select{padding-right:.65rem}
